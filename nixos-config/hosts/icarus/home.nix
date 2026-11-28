@@ -14,6 +14,7 @@ in
     ../../modules/noctalia.home.nix
     ../../modules/packages/cli.home.nix
     ../../modules/packages/dev.home.nix
+    ../../modules/packages/pi.home.nix
     ../../modules/packages/yazi.home.nix
     ../../modules/packages/zed.home.nix
     ../../modules/packages/zen-browser.home.nix

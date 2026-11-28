@@ -46,6 +46,7 @@
     ../../modules/packages/media.nix
     ../../modules/packages/messaging.nix
     ../../modules/packages/nix.nix
+    ../../modules/packages/pi.nix
     ../../modules/packages/productivity.nix
     ../../modules/packages/zen-browser.nix
 

@@ -21,7 +21,7 @@
 
     catppuccin.url = "github:catppuccin/nix";
     catppuccin.inputs.nixpkgs.follows = "nixpkgs";
-    
+
     umbriel.url = "github:noctalia-dev/umbriel/cachix";
 
     noctalia.url = "github:noctalia-dev/noctalia/cachix";
@@ -44,6 +44,12 @@
     models.url = "github:reyamira/models";
     models.inputs.nixpkgs.follows = "nixpkgs"; # TODO: Remove this when they publish to Cachix
 
+    llm-agents.url = "github:numtide/llm-agents.nix";
+
+    agent-sandbox.url = "github:archie-judd/agent-sandbox.nix";
+    agent-sandbox.inputs.nixpkgs.follows = "nixpkgs";
+
+    # TODO: Remove?
     # statix.url = "git+https://git.peppe.rs/languages/statix";
     # statix.inputs.nixpkgs.follows = "nixpkgs";
 
