@@ -1,5 +1,8 @@
 _:
 
+let
+  secrets = import ../../secrets.nix;
+in
 {
   programs = {
     # Terminal emulator
@@ -18,6 +21,14 @@ _:
     };
 
     gh.enable = true;
+
+    jujutsu = {
+      enable = true;
+      settings = {
+        user.name = "nemeott";
+        user.email = secrets.git-email;
+      };
+    };
 
     uv = {
       enable = true;

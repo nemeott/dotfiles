@@ -60,7 +60,7 @@ HISTCONTROL="erasedups:ignoreboth"
 
 # Don't record some commands
 export HISTIGNORE="&:[ ]*:cd:ls:y:clear:bash:exit:history:reboot:\
-    btop:ptop:ff:sys:lg:y"
+    btop:ptop:ff:sys:lg:lj:y"
 
 #
 # Prompt

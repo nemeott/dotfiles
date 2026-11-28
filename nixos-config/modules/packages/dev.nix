@@ -58,6 +58,8 @@ in
     vscode-with-tools
     arduino-ide
 
+    lazyjj # Jujutsu TUI
+
     # Languages/compilers
     gcc
     mold # Fast linker

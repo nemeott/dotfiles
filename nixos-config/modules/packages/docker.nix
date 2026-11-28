@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, username, ... }:
 
 {
   virtualisation.docker = {
@@ -18,7 +18,7 @@
     git
   ];
 
-  users.users.nathan = {
+  users.users.${username} = {
     subUidRanges = [
       {
         startUid = 100000;

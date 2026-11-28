@@ -80,6 +80,8 @@ in
     musescore
     muse-sounds-manager
     musescore-evolution # MuseScore 3.7 evolution (fork of musescore 3.6.2 with various fixes)
+    # TODO: add this
+    # audiveris
   ];
 
   # For StarNet binary used in Siril

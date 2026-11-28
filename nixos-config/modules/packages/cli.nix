@@ -32,6 +32,7 @@ let
   nsn = pkgs.writeShellScriptBin "nsn" ''
     nix shell "''${@/#/nixpkgs#}"
   '';
+  # TODO: nsnpy
 
   nsh = pkgs.writeShellScriptBin "nsh" ''
     nix shell "''${@/#/.#}"
