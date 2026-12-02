@@ -1,3 +1,4 @@
+# TODO: rfkill unblock wlan just in case (happens every so often)
 # https://nixos.wiki/wiki/Encrypted_DNS
 
 { lib, ... }:
@@ -21,6 +22,9 @@ in
     options cfg80211 ieee80211_regdom=US
   '';
 
+  # Boot while network manager is loading (don't wait for it to finish setting up)
+  systemd.services.NetworkManager-wait-online.enable = false;
+  
   networking = {
     hostName = hostname; # Define your hostname (default is nixos)
 
@@ -45,6 +49,7 @@ in
       allowedUDPPorts = [ 53317 ]; # LocalSend
     };
   };
+
   services = {
     # TODO: Convert to systemd service to allow toggling DNS?
     # Set /etc/systemd/resolved.conf to use NextDNS with DNS over TLS

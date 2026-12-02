@@ -44,7 +44,9 @@
     models.url = "github:reyamira/models";
     models.inputs.nixpkgs.follows = "nixpkgs"; # TODO: Remove this when they publish to Cachix
 
-    llm-agents.url = "github:numtide/llm-agents.nix";
+    # llm-agents.url = "github:numtide/llm-agents.nix";
+    pi-bolt.url = "github:Shrub24/Pi-Bolt.nix";
+    pi-bolt.inputs.nixpkgs.follows = "nixpkgs";
 
     agent-sandbox.url = "github:archie-judd/agent-sandbox.nix";
     agent-sandbox.inputs.nixpkgs.follows = "nixpkgs";
