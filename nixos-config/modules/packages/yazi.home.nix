@@ -28,17 +28,27 @@
         ouch # Preview more archive types (like tar.zst)
         # duckdb # TODO
         # office
-        dupes # Detect and remove duplicates
+        # dupes # Detect and remove duplicates # Not working (fix below)
         toggle-pane # Toggle the file finder or the preview pane
         # mediainfo # TODO
         lazygit
         ;
 
-      # Upstream still calls the removed `fs.unique_name()` (replaced with `fs.unique_file()`)
       compress = pkgs.yaziPlugins.compress.overrideAttrs (old: {
+        version = "0.7-unstable-2026-12-11";
+        src = pkgs.fetchFromGitHub {
+          owner = "KKV9";
+          repo = "compress.yazi";
+          rev = "80e5268ec74c7ac17d4d739e13a9958cba4c70d3";
+          hash = "sha256-9cdA8D/TtwHcLqrtoyIixA0YJmTs+c8FSNrjxp8CYI0=";
+        };
+      });
+
+      # ya.mgr_emit() was removed in Yazi 26.x, ya.emit() replaces it
+      dupes = pkgs.yaziPlugins.dupes.overrideAttrs (old: {
         postPatch = (old.postPatch or "") + ''
           substituteInPlace main.lua \
-            --replace-fail 'fs.unique_name(' 'fs.unique_file('
+            --replace-fail 'ya.mgr_emit(' 'ya.emit('
         '';
       });
     };
@@ -111,7 +121,7 @@
     settings = {
       opener.bulk-rename = [
         {
-          run = ''if command -v zeditor >/dev/null 2>&1; then zeditor --wait %s ; else nano %s ; fi''; # Use Zed if available, otherwise fallback to Nano
+          run = "if command -v zeditor >/dev/null 2>&1; then zeditor --wait %s ; else nano %s ; fi"; # Use Zed if available, otherwise fallback to Nano
           block = true;
           for = "unix";
         }

@@ -78,16 +78,16 @@
 
   # Battery draw under load much less than default from my testing (https://github.com/nemeott/scx_benchmark)
   # Also helps latency for interactive workloads
-  # services.scx = {
-  # enable = true;
-  # scheduler = "scx_bpfland";
-  # scheduler = "scx_cake";
-  # scheduler = "scx_cosmos";
-  # extraArgs = [ "-m powersave" ]; # TODO: Switch when battery mode switches
-  # scheduler = "scx_lavd";
-  # extraArgs = [ "--autopower" ];
-  # scheduler = "scx_pandemonium";
-  # };
+  services.scx-loader = {
+    enable = true;
+    # scheduler = "scx_bpfland";
+    config.default_sched = "scx_cake";
+    # scheduler = "scx_cosmos";
+    # extraArgs = [ "-m powersave" ]; # TODO: Switch when battery mode switches
+    # scheduler = "scx_lavd";
+    # extraArgs = [ "--autopower" ];
+    # scheduler = "scx_pandemonium";
+  };
 
   # Profile Linux kernel modules to help build minimal config later
   environment.systemPackages = [ pkgs.modprobed-db ];
@@ -242,6 +242,7 @@
       rulesProvider = pkgs.ananicy-rules-cachyos;
     };
 
+    # ! TODO: Disable systemd-oomd?
     earlyoom.enable = true; # Better OOM handling
 
     udev.extraRules = ''

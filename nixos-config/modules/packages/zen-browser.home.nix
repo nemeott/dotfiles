@@ -146,23 +146,23 @@
         in
         {
           "Default" = {
-            id = "b31b41cf-597d-4ea2-b49c-a09d3950be59";
+            # id = "b31b41cf-597d-4ea2-b49c-a09d3950be59";
             position = 1000;
           };
           "School" = {
-            id = "55c3ebe8-12ab-4c7d-958d-15038164f0b2";
+            # id = "55c3ebe8-12ab-4c7d-958d-15038164f0b2";
             icon = "🎓";
             container = containers.Work.id;
             position = 2000;
           };
           "NixOS" = {
-            id = "38554647-79e8-4c98-9ab6-8bc3214deb99";
+            # id = "38554647-79e8-4c98-9ab6-8bc3214deb99";
             icon = "❄️";
             container = containers.Personal.id;
             position = 3000;
           };
           "Chess" = {
-            id = "26060d75-5402-4324-9fce-bf2691204545";
+            # id = "26060d75-5402-4324-9fce-bf2691204545";
             icon = "♟️";
             container = containers.Personal.id;
             position = 4000;

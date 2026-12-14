@@ -40,6 +40,7 @@ let
 
       uv
       python313
+      gh # Better web-access integration
     ];
 
     # Current directory is read-write by default
@@ -134,7 +135,48 @@ in
             name = "ik_llama";
 
             overrides = {
-              # All models use 65,536 context tokens (server must be started with at least this)
+              # unsloth / Qwen 4 35B A3B
+              "qwen-4-35B-A3B" = {
+                # Native context length: up to 1,048,576 tokens
+                # Output length: Qwen suggests up to 262,144 tokens for reasoning and 131,072 for the final response on agentic tasks.
+                # contextSize = 1048576;
+                # maxTokens = 262144;
+                contextSize = 131072;
+                # maxTokens = ;
+                # TODO: Double check these are being applied
+                reasoning = true; # TODO: Needed?
+                reasoning-format = "deepseek"; # Keep reasoning separate from final response
+                samplingParams = {
+                  temperature = 1.0;
+                  top_p = 0.95;
+                  top_k = 20;
+                  min_p = 0.0;
+                  presence_penalty = 0.0;
+                  repeat_penalty = 1.0;
+                };
+                
+                samplingParamsByThinkingLevel = {
+                  "off" = {
+                    temperature = 0.7;
+                    top_p = 0.8;
+                    top_k = 20;
+                    min_p = 0.0;
+                    presence_penalty = 1.5;
+                    repeat_penalty = 1.0;
+                  };
+                };
+
+                # Disable unsupported thinking modes
+                thinkingLevelMap = {
+                  off = "off";
+                  minimal = null;
+                  low = "low";
+                  medium = null;
+                  high = "high";
+                  xhigh = "xhigh";
+                  max = null;
+                };
+              };
 
               # unsloth / Inkling 2 Mini
               "inkling-2-mini" = {
@@ -165,6 +207,7 @@ in
                 contextSize = 65536;
                 # contextSize = 131072;
                 # contextSize = 262144;
+                reasoning-format = "deepseek"; # Keep reasoning separate from final response
                 maxTokens = 16384; # More tokens for thinking
                 # reasoning = true; # TODO: Needed?
                 samplingParams = {
