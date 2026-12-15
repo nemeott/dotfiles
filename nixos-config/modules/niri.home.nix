@@ -2,6 +2,22 @@
 
 let
   dotfilesPath = ../..;
+
+  conditional_suspend = pkgs.writeShellApplication {
+    name = "conditional_suspend";
+    runtimeInputs = [
+      pkgs.brightnessctl
+      pkgs.coreutils
+    ];
+    text = ''
+      value=$(brightnessctl -m | cut -d, -f3)
+
+      # Only suspend if the screen is on
+      if [ "$value" -gt 0 ]; then
+        ${pkgs.systemd}/bin/systemctl suspend
+      fi
+    '';
+  };
 in
 {
   # Link Niri settings
@@ -42,7 +58,7 @@ in
 
       # lock = "${pkgs.swaylock}/bin/swaylock --daemonize"; # Default
       lock = "${lib.getExe conditional_lock}";
-      suspend = "systemctl suspend";
+      suspend = lib.getExe conditional_suspend;
 
       conditional_display = pkgs.writeShellApplication {
         name = "conditional_lock";
@@ -92,4 +108,6 @@ in
         }
       ];
     };
+
+  home.packages = [ conditional_suspend ];
 }

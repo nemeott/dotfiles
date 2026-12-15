@@ -661,9 +661,16 @@ binds {
     Ctrl+Alt+Delete { quit; }
 }
 
-// Lock screen instantly on close with swaylock
+// File picker: Yazi in Foot, opened by termfilechooser
+window-rule {
+    match app-id=r#"^termfilechooser$"#
+    open-floating true
+    default-column-width { proportion 0.6; }
+    default-window-height { proportion 0.7; }
+}
+
 switch-events {
-    lid-close { spawn "swaylock"; }
+    lid-close { spawn "conditional_suspend"; }
 }
 
 include "./noctalia.kdl"

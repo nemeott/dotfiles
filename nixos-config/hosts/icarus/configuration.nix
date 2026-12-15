@@ -230,10 +230,10 @@
     sleep.settings.Sleep.HibernateDelaySec = "1h";
   };
   services = {
-    logind.settings.Login = {
-      HandleLidSwitch = "suspend-then-hibernate";
-      HandleLidSwitchExternalPower = "suspend-then-hibernate";
-    };
+    # logind.settings.Login = {
+    #   HandleLidSwitch = "suspend-then-hibernate";
+    #   HandleLidSwitchExternalPower = "suspend-then-hibernate";
+    # };
 
     # Auto-nice daemon to improve responsiveness and reduce lag during resource-heavy workloads
     ananicy = {

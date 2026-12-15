@@ -1,4 +1,9 @@
-{ pkgs, lib, ... }:
+{
+  pkgs,
+  lib,
+  username,
+  ...
+}:
 
 let
   siril-wrapped = pkgs.symlinkJoin {
@@ -42,7 +47,7 @@ let
   };
 
   graxpert-wrapped = pkgs.writeShellScriptBin "graxpert" ''
-    exec ${pkgs.steam-run}/bin/steam-run /home/nathan/Pictures/Astrophotography/Siril/GraXpert-linux-3.1.0rc2/GraXpert "$@"
+    exec ${pkgs.steam-run}/bin/steam-run /home/${username}/Pictures/Astrophotography/Siril/GraXpert-linux-3.1.0rc2/GraXpert "$@"
   '';
 in
 {
