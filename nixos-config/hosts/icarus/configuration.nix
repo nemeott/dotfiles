@@ -53,7 +53,7 @@
     # ../../modules/packages/podman-vlc.nix
     ../../modules/packages/docker.nix
     # ../../modules/packages/slurm.nix
-    # ./kernel.nix
+    ./kernel.nix # Slim Clang/ThinLTO kernel from a modprobed-db snapshot
   ];
 
   hardware = {
@@ -125,40 +125,40 @@
 
     # Build kernel natively with Clang Thin LTO (https://liassica.dev/posts/0004-clang-linux-nixos)
     # TODO: Use normal stdenv?
-    kernelPackages =
-      with inputs.nixpkgs-kernel.legacyPackages.${pkgs.stdenv.hostPlatform.system};
-      let
-        kernel = linux_7_3;
-        llvm = llvmPackages_latest;
-      in
-      # Generate kernel modules for our custom kernel
-      linuxPackagesFor (
-        kernel.override {
-          # Set chosen version of LLVM as our standard environment
-          stdenv = overrideCC llvm.stdenv (
-            # Tell our C compiler (Clang) to use LLVM bintools
-            # normally GNU binutils are used even with Clang as the compiler
-            llvm.stdenv.cc.override { inherit (llvm) bintools; }
-          );
+    # kernelPackages =
+    #   with inputs.nixpkgs-kernel.legacyPackages.${pkgs.stdenv.hostPlatform.system};
+    #   let
+    #     kernel = linux_7_3;
+    #     llvm = llvmPackages_latest;
+    #   in
+    #   # Generate kernel modules for our custom kernel
+    #   linuxPackagesFor (
+    #     kernel.override {
+    #       # Set chosen version of LLVM as our standard environment
+    #       stdenv = overrideCC llvm.stdenv (
+    #         # Tell our C compiler (Clang) to use LLVM bintools
+    #         # normally GNU binutils are used even with Clang as the compiler
+    #         llvm.stdenv.cc.override { inherit (llvm) bintools; }
+    #       );
 
-          extraMakeFlags = [ "LLVM=1" ]; # Compile with Clang and LLVM
+    #       extraMakeFlags = [ "LLVM=1" ]; # Compile with Clang and LLVM
 
-          argsOverride = {
-            modDirVersion = "${kernel.modDirVersion}-native-thinlto"; # Update module directory name to match kernel name
-          };
-          structuredExtraConfig = with lib.kernel; {
-            LOCALVERSION = freeform "-native-thinlto";
-            X86_NATIVE_CPU = yes; # Build natively
-            LTO_CLANG_THIN = yes; # Clang Thin LTO (faster builds and decrease runtime memory usage)
+    #       argsOverride = {
+    #         modDirVersion = "${kernel.modDirVersion}-native-thinlto"; # Update module directory name to match kernel name
+    #       };
+    #       structuredExtraConfig = with lib.kernel; {
+    #         LOCALVERSION = freeform "-native-thinlto";
+    #         X86_NATIVE_CPU = yes; # Build natively
+    #         LTO_CLANG_THIN = yes; # Clang Thin LTO (faster builds and decrease runtime memory usage)
 
-            # Rust not available, so ignore modules that require it
-            RUST = lib.mkOverride 40 unset;
-            NOVA_CORE = lib.mkOverride 40 unset;
-            DRM_NOVA = lib.mkOverride 40 unset;
-            DRM_PANIC_SCREEN_QR_CODE = lib.mkOverride 40 unset;
-          };
-        }
-      );
+    #         # Rust not available, so ignore modules that require it
+    #         RUST = lib.mkOverride 40 unset;
+    #         NOVA_CORE = lib.mkOverride 40 unset;
+    #         DRM_NOVA = lib.mkOverride 40 unset;
+    #         DRM_PANIC_SCREEN_QR_CODE = lib.mkOverride 40 unset;
+    #       };
+    #     }
+    #   );
 
     # # Build kernel natively with Clang Thin LTO (https://liassica.dev/posts/0004-clang-linux-nixos)
     # kernelPackages =
