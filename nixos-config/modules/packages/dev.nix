@@ -75,9 +75,9 @@ in
     nix-update
 
     # Local LLMs
-    llama-cpp
+    # llama-cpp
     # llama-cpp-vulkan
-    jan
+    # jan
 
     localsend # Cross-platform file sharing over WiFi
 

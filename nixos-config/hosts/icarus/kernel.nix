@@ -27,7 +27,7 @@ let
   # nixpkgs input instead of `pkgs`.
   kernel = linux_7_3;
   llvm = llvmPackages_latest;
-  localVersion = "-native-thinlto";
+  localVersion = "-native-thinlto-slim";
 
   clangStdenv = overrideCC llvm.stdenv (
     # Use LLVM bintools instead of GNU binutils

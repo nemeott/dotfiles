@@ -84,7 +84,7 @@ in
     fastfetch
     cpufetch
     gpufetch
-    neo # Why not
+    neo # Why not (`neo -D` for best results)
 
     # TODO: Make tui.nix
     # Tools

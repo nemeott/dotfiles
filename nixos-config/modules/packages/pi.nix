@@ -3,13 +3,6 @@
 { pkgs, config, ... }:
 
 {
-  # nix.settings = {
-  #   extra-substituters = [ "https://cache.numtide.com" ];
-  #   extra-trusted-public-keys = [
-  #     "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
-  #   ];
-  # };
-
   # 1. Enable the service and the firewall
   services.tailscale.enable = true;
   networking.nftables.enable = true;

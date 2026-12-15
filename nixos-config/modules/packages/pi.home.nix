@@ -13,7 +13,6 @@ let
   mkSandbox = inputs.agent-sandbox.lib.${pkgs.stdenv.hostPlatform.system}.mkSandbox;
 
   pi-sandboxed = mkSandbox {
-    # pkg = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.pi; # TODO: Replace with pi-bolt
     pkg = inputs.pi-bolt.packages.${pkgs.stdenv.hostPlatform.system}.default; # TODO: Replace with pi-rust
     binName = "pi";
     outName = "pi"; # Drop-in replacement
@@ -62,7 +61,7 @@ let
       PI_TELEMETRY = "0"; # Disable telemetry
       PI_SKIP_VERSION_CHECK = "1"; # Nix handles updates
 
-      PI_DOUBLE_ESC_MS = 200; # Require double click to abort
+      PI_DOUBLE_ESC_MS = 300; # Require double click to abort
     };
 
     # https://github.com/archie-judd/agent-sandbox.nix#using-nix-inside-the-sandbox
@@ -104,6 +103,7 @@ in
         "npm:pi-rg-fd" # Use rg and fd instead of grep and find
         # "npm:pi-rust-cli-tools" # Replace grep, find, etc. with rg, fd, etc.
         "npm:pi-workspace-history" # jj-based workspace history
+        "npm:pi-loop-police"
 
         # Tools
         "npm:@juicesharp/rpiv-ask-user-question" # Ask the user questions

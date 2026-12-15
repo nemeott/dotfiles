@@ -1,18 +1,5 @@
 { pkgs, ... }:
 
-# FIXME: TRY THIS AGAIN
-
-# let
-# # TODO: Chromebook can't compile this without OOM
-# zed-no-title = pkgs.zed-editor.overrideAttrs (old: {
-#   patches = (old.patches or [ ]) ++ [
-#     (pkgs.fetchpatch {
-#       url = "https://github.com/zed-industries/zed/compare/main...rudiodeo:zed:main.patch";
-#       hash = "sha256-R3+S9gECZwOW7ylsLFxL3Q7Lz20U8UGn7sKTn6tLBbo=";
-#     })
-#   ];
-# });
-# in
 {
   catppuccin.zed.enable = false; # Handle themes separately in Zed
 
@@ -26,7 +13,6 @@
         exec ${pkgs.zed-editor}/bin/zeditor "$@"
       '';
       # exec ${pkgs.zed-editor-fhs}/bin/zeditor "$@"
-      # exec ${zed-no-title}/bin/zeditor "$@"
 
       extraPackages = with pkgs; [
         # Nix

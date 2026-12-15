@@ -1,3 +1,5 @@
+# Nix module to simulate a SLURM cluster.
+
 {
   config,
   lib,
