@@ -34,6 +34,7 @@ let
       jq
 
       nodejs # pi installs npm packages
+      mcp-nixos # MCP server for NixOS package queries (project-local only)
       jujutsu # pi-workspace-history
       rtk
 
