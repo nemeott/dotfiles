@@ -155,7 +155,7 @@ in
                   presence_penalty = 0.0;
                   repeat_penalty = 1.0;
                 };
-                
+
                 samplingParamsByThinkingLevel = {
                   "off" = {
                     temperature = 0.7;
@@ -168,6 +168,7 @@ in
                 };
 
                 # Disable unsupported thinking modes
+                # ! TODO: These still show up
                 thinkingLevelMap = {
                   off = "off";
                   minimal = null;

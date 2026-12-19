@@ -17,9 +17,9 @@ in
     inputs.nod-catppuccin.homeModules.catppuccin
     inputs.nix-index-database.homeModules.default
 
-    ../../modules/packages/cli.home.nix
-    ../../modules/packages/dev.home.nix
-    ../../modules/packages/yazi.home.nix # FIXME: Remove close-and-restore-tab and convert
+    ../../modules/packages/cli/cli.home.nix
+    ../../modules/packages/dev/dev.home.nix
+    ../../modules/packages/dev/yazi.home.nix # FIXME: Remove close-and-restore-tab and convert
   ];
 
   catppuccin.enable = true;

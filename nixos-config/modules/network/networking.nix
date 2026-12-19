@@ -1,12 +1,15 @@
 # TODO: rfkill unblock wlan just in case (happens every so often)
 # https://nixos.wiki/wiki/Encrypted_DNS
 
-{ lib, ... }:
+{ lib, config, ... }:
 
 let
-  hostname = "icarus";
-
   secrets = import ../secrets.nix;
+
+  hostname = config.networking.hostName;
+
+  # Per-host captive portal interface
+  captiveInterface = if hostname == "icarus" then "wlp0s20f3" else "wlp0s20f3"; # ! TODO: artemis iface
 in
 {
   imports = [ ./cake-autorate-module.nix ];
@@ -14,7 +17,7 @@ in
   # Dedicated Chrome instance to log into captive portals without messing with DNS settings
   programs.captive-browser = {
     enable = true;
-    interface = "wlp0s20f3";
+    interface = captiveInterface;
   };
 
   # Use correct regulatory domain for WiFi (default is global which is more restrictive)
@@ -24,7 +27,7 @@ in
 
   # Boot while network manager is loading (don't wait for it to finish setting up)
   systemd.services.NetworkManager-wait-online.enable = false;
-  
+
   networking = {
     hostName = hostname; # Define your hostname (default is nixos)
 
@@ -84,10 +87,10 @@ in
 
     cake-autorate = {
       enable = true;
-      # TODO: Not needed in some places?
+      # TODO: Not needed in some locations?
       autoStart = false; # Start the systemd service
 
-      interface = "wlp0s20f3";
+      interface = captiveInterface;
 
       percent = 95; # Percentage of the speeds to use
       download = {

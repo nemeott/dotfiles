@@ -34,12 +34,6 @@ in
   # Tiling window manager
   programs.niri.enable = true;
 
-  # Allow screen rotation with Niri
-  services.iio-niri = {
-    enable = true;
-    extraArgs = [ "--lock-rotation" ];
-  };
-
   # Interface with X11 apps
   programs.xwayland.enable = true;
 
@@ -50,6 +44,12 @@ in
     systemPackages = with pkgs; [
       xwayland-satellite # X11 compatibility for Wayland
     ];
+  };
+
+  # Allow screen rotation with Niri
+  services.iio-niri = {
+    enable = true;
+    extraArgs = [ "--lock-rotation" ];
   };
 
   #
