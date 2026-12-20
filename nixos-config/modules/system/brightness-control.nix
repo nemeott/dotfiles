@@ -9,7 +9,6 @@
   options = {
     hardware.backlight.device = lib.mkOption {
       type = lib.types.str;
-      default = "intel_backlight";
       description = "Backlight device name (e.g. intel_backlight, amdgpu_bl1)";
     };
   };

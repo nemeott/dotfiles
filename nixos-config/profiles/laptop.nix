@@ -1,6 +1,6 @@
 # Shared NixOS laptop configuration for icarus + artemis
 {
-  lib, # ! TODO: Can I remove this or will it break again?
+  lib,
   pkgs,
   ...
 }:
@@ -38,8 +38,6 @@
     extraModprobeConfig = ''
       # Power saving for Intel HDA audio (used with power-profiles-daemon)
       options snd_hda_intel power_save=1 power_save_controller=Y
-      # Enable RC6 deep sleep state and frame buffer compression for Intel GPU (less memory bandwidth and power usage)
-      options i915 enable_rc6=1 enable_fbc=1
     '';
   };
 
@@ -85,11 +83,6 @@
   # TODO: Check these: https://github.com/NotAShelf/bunker-patches/blob/08f95845ae8b3749453a0ac16ca581aab2028af3/module.nix#L888
 
   systemd = {
-    # Enable HWP dynamic boost for better performance when needed (slightly higher battery usage)
-    tmpfiles.rules = [
-      "w /sys/devices/system/cpu/intel_pstate/hwp_dynamic_boost - - - - 1"
-    ];
-
     # Faster restarts (no waiting for long processes)
     user.settings.Manager = {
       DefaultTimeoutStopSec = 10;
@@ -127,9 +120,6 @@
     # Enable power-profiles-daemon for power management
     power-profiles-daemon.enable = true;
     upower.enable = true; # Let Noctalia-shell detect battery status
-
-    # Enable thermald for thermal management (Intel CPUs)
-    thermald.enable = true;
 
     # Enable removable media management
     udisks2.enable = true; # Disk management
