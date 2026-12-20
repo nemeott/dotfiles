@@ -6,6 +6,11 @@
 }:
 
 {
+  fileSystems."/".options = [
+    "noatime" # Disable access time updates for better performance (not usually needed by modern programs)
+    "commit=15" # Flush ext4 journal to disk less to reduce write operations (5s default)
+  ];
+
   # Bootloader
   boot = {
     loader = {

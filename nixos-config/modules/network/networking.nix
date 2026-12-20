@@ -9,7 +9,7 @@ let
   hostname = config.networking.hostName;
 
   # Per-host captive portal interface
-  captiveInterface = if hostname == "icarus" then "wlp0s20f3" else "wlp2s0";
+  captiveInterface = if hostname == "icarus" then "wlp0s20f3" else "wlp2s0"; # ! FIX: verify on artemis with `ip link` - expected wlp2s0
 in
 {
   imports = [ ./cake-autorate-module.nix ];
