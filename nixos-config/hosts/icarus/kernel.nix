@@ -23,8 +23,6 @@
 with inputs.nixpkgs-kernel.legacyPackages.${pkgs.stdenv.hostPlatform.system};
 
 let
-  # To avoid rebuilds when nixos-unstable moves, take these from a pinned
-  # nixpkgs input instead of `pkgs`.
   kernel = linux_7_3;
   llvm = llvmPackages_latest;
   localVersion = "-native-thinlto-slim";
@@ -34,10 +32,13 @@ let
     llvm.stdenv.cc.override { inherit (llvm) bintools; }
   );
 
-  # ── Your decisions ─────────────────────────────────────────────────────────
+  #
+  # User configuration
+  #
 
   # Modules to keep even if modprobed-db never saw them loaded.
   # Key: module name (as in lsmod). Value: why you want it.
+  # TODO: Check these
   keepModules = {
     vfat = "EFI system partition and USB sticks";
     exfat = "exFAT SD cards and drives";
@@ -55,6 +56,7 @@ let
   # Kconfig symbols to keep by name, for drivers localmodconfig can't map from a
   # module name (it prints "<name> config not found!" in the build log).
   # The build fails if one of these can't be enabled (unmet dependency).
+  # TODO: Check these
   keepSymbols = {
     AUTOFS_FS = "systemd automounts";
     INTEL_VSEC = "in the db, but localmodconfig couldn't map intel_vsec";
@@ -78,7 +80,9 @@ let
   # modules you need to keepModules instead.
   includeNixosDeclared = true;
 
-  # ── Mechanism ──────────────────────────────────────────────────────────────
+  #
+  # Auto-build
+  #
 
   nixosDeclared = lib.optionals includeNixosDeclared (
     config.boot.initrd.availableKernelModules
@@ -121,7 +125,7 @@ let
     name = "linux-${kernel.version}-slim.config";
     inherit (kernel) src;
     # Kconfig probes the toolchain (pahole for BTF, linker, readelf, ...), so use
-    # the same tools the real config and kernel builds get.
+    # the same tools the real config and kernel builds get
     nativeBuildInputs =
       (baseKernel.configfile.nativeBuildInputs or [ ])
       ++ (baseKernel.nativeBuildInputs or [ ])
@@ -187,12 +191,31 @@ let
   };
 in
 {
-  boot.kernelPackages = linuxPackagesFor slimKernel;
+  options.boot.kernelVariant = lib.mkOption {
+    type = lib.types.enum [
+      "stock"
+      "native-lto-slim"
+    ];
+    default = "stock";
+    description = ''
+      Which kernel to boot:
+        native-lto-slim - Clang + Thin LTO kernel trimmed to the modprobed-db snapshot (this module's build)
+        stock           - Default linux packages from nixpkgs
+    '';
+  };
 
-  # Inspect the generated config without building the kernel:
-  #   nix build .#nixosConfigurations.<host>.config.system.build.slimKernelConfig
-  system.build.slimKernelConfig = slimConfig;
+  config = lib.mkMerge [
+    (lib.mkIf (config.boot.kernelVariant == "stock") {
+      # Stock kernel from the pinned nixpkgs-kernel
+      boot.kernelPackages = linuxPackages;
+    })
 
-  # Safety net: keep a stock-kernel entry in the boot menu
-  # specialisation.stock-kernel.configuration.boot.kernelPackages = lib.mkForce linuxPackages;
+    (lib.mkIf (config.boot.kernelVariant == "native-lto-slim") {
+      boot.kernelPackages = linuxPackagesFor slimKernel;
+
+      # Inspect the generated config without building the kernel:
+      #   nix build .#nixosConfigurations.<host>.config.system.build.slimKernelConfig
+      system.build.slimKernelConfig = slimConfig;
+    })
+  ];
 }

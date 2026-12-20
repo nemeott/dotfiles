@@ -58,6 +58,10 @@
     ./kernel.nix # Slim Clang/ThinLTO kernel from a modprobed-db snapshot
   ];
 
+  # Build slim Clang/Thin LTO native kernel
+  # boot.kernelVariant = "stock";
+  boot.kernelVariant = "native-lto-slim";
+
   hardware = {
     # Enable all firmware (including unfree) for better hardware support
     enableAllFirmware = true;
