@@ -117,12 +117,7 @@
 
       # Disable auto for Wireless Logitech mouse (fixes lag after not using mouse for a while)
       ACTION=="add", SUBSYSTEM=="usb", ATTR{idVendor}=="046d", ATTR{idProduct}=="c548", TEST=="power/control", ATTR{power/control}="on"
-
-      # # Let users in video group change backlight without sudo (matches brightness-control.nix device)
-      # # Let users in video group change backlight without sudo
-      # ACTION=="add", SUBSYSTEM=="backlight", KERNEL=="intel_backlight", RUN+="${pkgs.coreutils}/bin/chgrp video /sys/class/backlight/intel_backlight/bl_power"
-      # ACTION=="add", SUBSYSTEM=="backlight", KERNEL=="intel_backlight", RUN+="${pkgs.coreutils}/bin/chmod g+w /sys/class/backlight/intel_backlight/bl_power"
-    ''; # ! TODO: Fix so intel backlight not hardcoded. Move to brightness-control.nix?
+    '';
 
     # Enable power-profiles-daemon for power management
     power-profiles-daemon.enable = true;
