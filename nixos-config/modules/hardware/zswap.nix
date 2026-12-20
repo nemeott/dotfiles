@@ -3,7 +3,7 @@
 {
   environment.systemPackages = [
     # Custom script to display Zswap stats
-    (pkgs.writeShellScriptBin "zswap" (builtins.readFile ../../scripts/zswap.sh))
+    (pkgs.writeShellScriptBin "zswap" (builtins.readFile ../../../scripts/zswap.sh))
   ];
 
   boot = {

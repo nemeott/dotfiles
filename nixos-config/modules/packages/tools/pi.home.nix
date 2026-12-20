@@ -8,7 +8,7 @@
 }:
 
 let
-  secrets = import ../../secrets.nix;
+  secrets = import ../../../secrets.nix;
 
   mkSandbox = inputs.agent-sandbox.lib.${pkgs.stdenv.hostPlatform.system}.mkSandbox;
 

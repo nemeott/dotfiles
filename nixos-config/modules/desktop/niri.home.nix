@@ -1,7 +1,7 @@
 { lib, pkgs, ... }:
 
 let
-  dotfilesPath = ../..;
+  dotfilesPath = ../../..;
 
   conditional_suspend = pkgs.writeShellApplication {
     name = "conditional_suspend";

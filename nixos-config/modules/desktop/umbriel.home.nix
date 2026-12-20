@@ -1,7 +1,7 @@
 { lib, pkgs, ... }:
 
 # let
-#   dotfilesPath = ../..;
+#   dotfilesPath = ../../..;
 # in
 {
   # # Link Niri settings

@@ -1,7 +1,7 @@
 _:
 
 let
-  dotfilesPath = ../..;
+  dotfilesPath = ../../..;
 in
 {
   # Link Noctalia settings

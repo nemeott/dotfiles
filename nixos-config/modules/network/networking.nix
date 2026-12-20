@@ -4,7 +4,7 @@
 { lib, config, ... }:
 
 let
-  secrets = import ../secrets.nix;
+  secrets = import ../../secrets.nix;
 
   hostname = config.networking.hostName;
 

@@ -2,7 +2,7 @@
 { inputs, username, ... }:
 
 let
-  dotfilesPath = ../../..;
+  dotfilesPath = ../..;
 in
 {
   imports = [
