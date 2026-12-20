@@ -9,7 +9,7 @@ let
   hostname = config.networking.hostName;
 
   # Per-host captive portal interface
-  captiveInterface = if hostname == "icarus" then "wlp0s20f3" else "wlp0s20f3"; # ! TODO: artemis iface
+  captiveInterface = if hostname == "icarus" then "wlp0s20f3" else "wlp2s0";
 in
 {
   imports = [ ./cake-autorate-module.nix ];
@@ -29,7 +29,7 @@ in
   systemd.services.NetworkManager-wait-online.enable = false;
 
   networking = {
-    hostName = hostname; # Define your hostname (default is nixos)
+    # hostName is set by the host config (icarus/configuration.nix)
 
     # TODO: Disable DNS with keybind or script/service
 

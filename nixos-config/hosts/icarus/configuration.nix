@@ -1,14 +1,15 @@
 # Edit this configuration file to define what should be installed on
 # your system.  Help is available in the configuration.nix(5) man page
 # and in the NixOS manual (accessible by running ‘nixos-help’).
-{
-  inputs,
-  lib,
-  pkgs,
-  ...
-}:
+{ inputs, ... }:
 
 {
+  networking.hostName = "icarus";
+
+  # Build slim Clang/Thin LTO native kernel
+  # boot.kernelVariant = "stock";
+  boot.kernelVariant = "native-lto-slim";
+
   imports = [
     ./hardware-configuration.nix # Copied from /etc/nixos/hardware-configuration.nix
 
@@ -17,12 +18,15 @@
     "${inputs.nixos-hardware}/common/cpu/intel/tiger-lake"
     "${inputs.nixos-hardware}/common/gpu/intel/tiger-lake"
 
+    # Kernel
+    ./kernel.nix # Slim Clang/ThinLTO kernel from a modprobed-db snapshot
+
     # Custom hardware configuration for Chromebook (audio and keyboard)
     ./hardware/chrome-audio.nix # Audio fix from GitHub
     ./hardware/chrome-bluetooth.nix # Bluetooth fix to work around rfkill issue and noctalia toggle bug
     ./hardware/chrome-keyboard.nix # Custom keymap for Chromebook keyboard (with keyd)
 
-    # Shared laptop profile (boot params, sysctl, udev, power, bluetooth, chrony)
+    # Shared laptop profile
     ../../profiles/laptop.nix
 
     # Modules
@@ -55,12 +59,7 @@
 
     ../../modules/packages/tools/docker.nix
     # ../../modules/packages/tools/slurm.nix
-    ./kernel.nix # Slim Clang/ThinLTO kernel from a modprobed-db snapshot
   ];
-
-  # Build slim Clang/Thin LTO native kernel
-  # boot.kernelVariant = "stock";
-  boot.kernelVariant = "native-lto-slim";
 
   hardware = {
     # Enable all firmware (including unfree) for better hardware support
