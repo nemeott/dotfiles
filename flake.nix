@@ -139,6 +139,24 @@
             (mkHomeManagerModule { homePath = ./nixos-config/hosts/icarus/home.nix; })
           ];
         };
+
+        artemis = nixpkgs.lib.nixosSystem {
+          system = "x86_64-linux";
+          specialArgs = { inherit inputs username; };
+          modules = [
+            {
+              nixpkgs.pkgs = mkPkgs nixpkgs "x86_64-linux" { };
+
+              # Use flake version of nixpkgs for nix shells and others
+              nix.registry.nixpkgs.flake = nixpkgs;
+            }
+
+            ./nixos-config/hosts/artemis/configuration.nix
+
+            inputs.home-manager.nixosModules.home-manager
+            (mkHomeManagerModule { homePath = ./nixos-config/hosts/artemis/home.nix; })
+          ];
+        };
       };
 
       nixOnDroidConfigurations.daedalus = inputs.nix-on-droid.lib.nixOnDroidConfiguration {
