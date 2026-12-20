@@ -21,6 +21,7 @@
         diff
         chmod
         mount
+        # gvfs ! TODO
         recycle-bin
         rsync
         # compress # Not working (fix below)

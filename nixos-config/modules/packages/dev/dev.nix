@@ -1,8 +1,6 @@
 { pkgs, ... }:
 
 let
-  secrets = import ../../secrets.nix;
-
   # Wrapper for VSCode with extra tools
   vscode-with-tools = pkgs.symlinkJoin {
     name = "vscode-with-tools";
@@ -22,31 +20,10 @@ let
   };
 in
 {
-  programs = {
-    git = {
-      enable = true;
-      config.init = {
-        user.name = "nemeott";
-        user.email = secrets.git-email;
-
-        defaultBranch = "main";
-      };
-    };
-
-    lazygit = {
-      enable = true;
-      settings = {
-        git = {
-          log.order = "default"; # Make Lazygit faster on large repos
-          pagers = [ { pager = "delta --dark --paging=never"; } ]; # Use delta pager for diffs
-        };
-        keybinding.commits = {
-          moveUpCommit = "<c-u>";
-          moveDownCommit = "<c-d>"; # ctrl-j on Zed minimizes terminal
-        };
-      };
-    };
-  };
+  imports = [
+    ./git.nix
+    ./direnv.nix
+  ];
 
   environment.systemPackages = with pkgs; [
     # CLI Tools
@@ -79,6 +56,7 @@ in
     # llama-cpp-vulkan
     # jan
 
+    # File sharing
     localsend # Cross-platform file sharing over WiFi
 
     # School
@@ -87,10 +65,4 @@ in
   ];
   # Set the xauth location for ssh correctly (nixos uses unusual file system)
   programs.ssh.setXAuthLocation = true;
-
-  # Development environments (installs direnv and nix-direnv)
-  programs.direnv = {
-    enable = true;
-    silent = true;
-  };
 }
