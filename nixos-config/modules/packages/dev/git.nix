@@ -31,3 +31,10 @@ in
     };
   };
 }
+
+# Login to git easily with:
+# $ gh auth login
+# Where do you use GitHub? GitHub.com
+# How would you like to authenticate GitHub CLI? Login with a web browser
+# What is your preferred protocol for Git operations on this host? HTTPS
+# Authenticate Git with your GitHub credentials? Yes
