@@ -24,6 +24,9 @@
     # Kernel
     ../../modules/system/kernel # Stock or slim Clang/ThinLTO kernel (see boot.kernelVariant)
 
+    # Custom hardware configuration for Zephyrus (keyboard)
+    ./hardware/asus-keyboard.nix # Custom keymap for Asus keyboard (with keyd)
+
     # Shared laptop profile
     ../../profiles/laptop.nix
 
