@@ -1,0 +1,18 @@
+{
+  "mint inline python": {
+		"prefix": "mintin py",
+		"body": [
+  		"\\mintinline{python}{$1}"
+		],
+		"description": "Insert an inline minted snipped for Python"
+	},
+  "mint python": {
+		"prefix": "mint py",
+		"body": [
+  		"\\begin{minted}{python}",
+  		"$1",
+  		"\\end{minted}"
+		],
+		"description": "Insert a minted snipped for Python"
+	},
+}

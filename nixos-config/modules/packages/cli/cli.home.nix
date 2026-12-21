@@ -40,14 +40,5 @@ _:
     };
     eza.enable = true; # ls
     fzf.enable = true; # fuzzy finder
-
-    # git diff (used with lazygit)
-    delta = {
-      enable = true;
-      options = {
-        syntax-theme = "Catppuccin Mocha";
-        keep-plus-minus-markers = true;
-      };
-    };
   };
 }

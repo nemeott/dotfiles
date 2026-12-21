@@ -78,8 +78,7 @@
     # reliable suspend, and nixos-hardware disables powerManagement on this laptop.
 
     # Backlight device used by brightness-control.nix
-    # ! FIX: verify with `ls /sys/class/backlight/` on artemis (could be amdgpu_bl0/amdgpu_bl2)
-    backlight.device = "amdgpu_bl1";
+    backlight.device = "nvidia_wmi_ec_backlight";
   };
 
   # Captive portal interface used by networking.nix

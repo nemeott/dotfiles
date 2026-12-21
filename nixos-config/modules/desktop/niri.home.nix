@@ -21,7 +21,10 @@ let
 in
 {
   # Link Niri settings
-  home.file.".config/niri/config.kdl".source = "${dotfilesPath}/niri/config.kdl";
+  home.file = {
+    ".config/niri/config.kdl".source = "${dotfilesPath}/niri/config.kdl";
+    ".config/niri/noctalia.kdl".source = "${dotfilesPath}/niri/noctalia.kdl";
+  };
 
   programs = {
     # Application launcher

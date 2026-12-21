@@ -20,13 +20,13 @@ in
       settings = {
         git = {
           log.order = "default"; # Make Lazygit faster on large repos
-          pagers = [ { pager = "delta --dark --paging=never"; } ]; # Use delta pager for diffs
         };
-        # TODO: Fix these (or disable Zed keybinds on focus?)
-        keybinding.commits = {
-          moveUpCommit = "<c-u>";
-          moveDownCommit = "<c-d>"; # ctrl-j on Zed minimizes terminal
-        };
+
+        # # TODO: Fix these (or disable Zed keybinds on focus?)
+        # keybinding.commits = {
+        #   moveUpCommit = "<c-u>";
+        #   moveDownCommit = "<c-d>"; # ctrl-j on Zed minimizes terminal
+        # };
       };
     };
   };

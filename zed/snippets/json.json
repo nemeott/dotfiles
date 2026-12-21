@@ -8,7 +8,7 @@
       "\t\t\t$0",
       "\t\t],",
       "\t\t\"description\": \"$2\"",
-      "\t}"
+      "\t},"
     ],
     "description": "Inserts a Zed snippet"
   }

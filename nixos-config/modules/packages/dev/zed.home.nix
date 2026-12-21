@@ -1,5 +1,8 @@
 { pkgs, ... }:
 
+let
+  dotfilesPath = ../../../..;
+in
 {
   catppuccin.zed.enable = false; # Handle themes separately in Zed
 
@@ -43,6 +46,16 @@
         clang-tools
       ];
     };
+  };
+
+  # Link Zed settings
+  home.file = {
+    # Allow settings.json to change by not syncing it
+    # ".config/zed/settings.json".source = "${dotfilesPath}/zed/settings.json";
+    ".config/zed/keymap.json".source = "${dotfilesPath}/zed/keymap.json";
+    ".config/zed/snippets/json.json".source = "${dotfilesPath}/zed/snippets/json.json";
+    ".config/zed/snippets/latex.json".source = "${dotfilesPath}/zed/snippets/latex.json";
+    ".config/zed/snippets/nix.json".source = "${dotfilesPath}/zed/snippets/nix.json";
   };
 
   # Timer to run coclean

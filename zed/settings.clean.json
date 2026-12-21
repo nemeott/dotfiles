@@ -16,12 +16,6 @@
   },
   "restore_on_startup": "last_workspace",
   "cli_default_open_behavior": "new_window",
-  "language_models": {
-    "ollama": {
-      "context_window": 4096,
-      "api_url": "http://127.0.0.1:11434",
-    },
-  },
   "minimum_split_diff_width": 120.0,
   "buffer_font_family": "Monaspace Neon",
   "horizontal_scroll_margin": 6.0,
@@ -188,6 +182,7 @@
     "dock": "bottom",
   },
   "git_panel": {
+    "group_by": "status",
     "fallback_branch_name": "main",
     "button": false,
     "dock": "right",
@@ -238,6 +233,7 @@
     "git_status": true,
   },
   "title_bar": {
+    "show": "never",
     "show_branch_name": true,
     "show_branch_status_icon": true,
     "button_layout": "platform_default",
