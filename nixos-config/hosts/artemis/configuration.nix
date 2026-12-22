@@ -26,6 +26,7 @@
 
     # Custom hardware configuration for Zephyrus (keyboard)
     ./hardware/asus-keyboard.nix # Custom keymap for Asus keyboard (with keyd)
+    ./hardware/nvidia.nix # Enable NVIDIA GPU
 
     # Shared laptop profile
     ../../profiles/laptop.nix
