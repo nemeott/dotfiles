@@ -343,6 +343,14 @@
           run = "cd ~/Obsidian-Vaults";
           desc = "Go ~/Obsidian-Vaults";
         }
+        {
+          on = [
+            "g"
+            "L"
+          ];
+          run = "cd ~/LLMs";
+          desc = "Go ~/LLMs";
+        }
 
         #
         # Plugins
