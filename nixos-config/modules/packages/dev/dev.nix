@@ -28,6 +28,7 @@ in
   environment.systemPackages = with pkgs; [
     # CLI Tools
     dig # DNS testing tool
+    snitch # TCP/UDP inspection TUI
     vhs # Terminal recording tool
     perf # Performance analysis tool
 
@@ -56,13 +57,15 @@ in
     # llama-cpp-vulkan
     # jan
 
-    # File sharing
-    localsend # Cross-platform file sharing over WiFi
-
     # School
     xauth # For X11 ssh forwarding
     glab
   ];
-  # Set the xauth location for ssh correctly (nixos uses unusual file system)
-  programs.ssh.setXAuthLocation = true;
+  programs = {
+    # Set the xauth location for ssh correctly (nixos uses unusual file system)
+    ssh.setXAuthLocation = true;
+
+    # Cross-platform file sharing over WiFi
+    localsend.enable = true; # Automatically opens the required firewall TCP/UDP ports
+  };
 }

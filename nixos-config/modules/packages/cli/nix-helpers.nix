@@ -11,7 +11,7 @@ let
 
   # Script to get the diff of the current system with a new build
   nrdiff = pkgs.writeShellScriptBin "nrdiff" ''
-    nixos-rebuild build --flake ${flake-path} "$@" && nvd diff /run/current-system result
+    nixos-rebuild build --flake ${flake-path} "$@" && dix last
   '';
 
   nrn = pkgs.writeShellScriptBin "nrn" ''
@@ -45,7 +45,9 @@ in
     # Packages
     #
 
-    nvd # NixOS version diff
+    # nvd # NixOS version diff
+    dix # Better NixOS version diff
+    nix-graph
     nixmate # Useful semi-nix related multitool
     inputs.multiverse.packages.${pkgs.stdenv.hostPlatform.system}.mvs # nixpkgs multiverse (old packages)
 

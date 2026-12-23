@@ -21,6 +21,8 @@
       #   '';
       # }))
       # nerd-fonts.monaspace
+
+      jetbrains-mono
     ];
     fontconfig = {
       defaultFonts = {

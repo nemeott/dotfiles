@@ -44,7 +44,7 @@ _:
     daemonCPUSchedPolicy = "batch"; # Optimized for non-interactive tasks
     daemonIOSchedPriority = 2; # Higher priority for IO operations
 
-    # Enable flakes
+    # Avoid unwanted garbage collection
     settings = {
       keep-derivations = true; # Default
       keep-outputs = true; # Keep build outputs for fast package rebuilds
