@@ -1,13 +1,16 @@
 # Test eval with: nix eval .#nixOnDroidConfigurations.daedalus.activationPackage --impure
 
-{ inputs, pkgs, ... }:
+{
+  inputs,
+  pkgs,
+  flakePath,
+  ...
+}:
 
 let
-  flake-path = "path:/data/data/com.termux.nix/files/home/dotfiles";
-
   # Script to get the diff of the current system with a new build
   nrdiff = pkgs.writeShellScriptBin "nrdiff" ''
-    nix-on-droid build --flake ${flake-path} "$@" && nvd diff /run/current-system result
+    nix-on-droid build --flake ${flakePath} "$@" && nvd diff /run/current-system result
   '';
 
   nrn = pkgs.writeShellScriptBin "nrn" ''

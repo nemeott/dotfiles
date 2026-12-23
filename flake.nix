@@ -121,56 +121,64 @@
         };
     in
     {
-      nixosConfigurations = {
-        icarus = nixpkgs.lib.nixosSystem {
-          system = "x86_64-linux";
-          specialArgs = { inherit inputs username; };
-          modules = [
-            {
-              nixpkgs.pkgs = mkPkgs nixpkgs "x86_64-linux" { };
+      nixosConfigurations =
+        let
+          flakePath = "path:/home/${username}/dotfiles";
+        in
+        {
+          icarus = nixpkgs.lib.nixosSystem {
+            system = "x86_64-linux";
+            specialArgs = { inherit inputs username flakePath; };
+            modules = [
+              {
+                nixpkgs.pkgs = mkPkgs nixpkgs "x86_64-linux" { };
 
-              # Use flake version of nixpkgs for nix shells and others
-              nix.registry.nixpkgs.flake = nixpkgs;
-            }
+                # Use flake version of nixpkgs for nix shells and others
+                nix.registry.nixpkgs.flake = nixpkgs;
+              }
 
-            ./nixos-config/hosts/icarus/configuration.nix
+              ./nixos-config/hosts/icarus/configuration.nix
 
-            inputs.home-manager.nixosModules.home-manager
-            (mkHomeManagerModule { homePath = ./nixos-config/hosts/icarus/home.nix; })
-          ];
+              inputs.home-manager.nixosModules.home-manager
+              (mkHomeManagerModule { homePath = ./nixos-config/hosts/icarus/home.nix; })
+            ];
+          };
+
+          artemis = nixpkgs.lib.nixosSystem {
+            system = "x86_64-linux";
+            specialArgs = { inherit inputs username flakePath; };
+            modules = [
+              {
+                nixpkgs.pkgs = mkPkgs nixpkgs "x86_64-linux" { };
+
+                # Use flake version of nixpkgs for nix shells and others
+                nix.registry.nixpkgs.flake = nixpkgs;
+              }
+
+              ./nixos-config/hosts/artemis/configuration.nix
+
+              inputs.home-manager.nixosModules.home-manager
+              (mkHomeManagerModule { homePath = ./nixos-config/hosts/artemis/home.nix; })
+            ];
+          };
         };
 
-        artemis = nixpkgs.lib.nixosSystem {
-          system = "x86_64-linux";
-          specialArgs = { inherit inputs username; };
+      nixOnDroidConfigurations.daedalus =
+        let
+          flakePath = "path:/data/data/com.termux.nix/files/home/dotfiles";
+        in
+        inputs.nix-on-droid.lib.nixOnDroidConfiguration {
+          pkgs = mkPkgs nod-nixpkgs "aarch64-linux" { };
+          extraSpecialArgs = { inherit inputs username flakePath; };
           modules = [
-            {
-              nixpkgs.pkgs = mkPkgs nixpkgs "x86_64-linux" { };
+            # Use flake version of nixpkgs for nix shells and others
+            { nix.registry.nixpkgs.flake = nod-nixpkgs; }
 
-              # Use flake version of nixpkgs for nix shells and others
-              nix.registry.nixpkgs.flake = nixpkgs;
-            }
+            ./nixos-config/hosts/daedalus/configuration.nix
 
-            ./nixos-config/hosts/artemis/configuration.nix
-
-            inputs.home-manager.nixosModules.home-manager
-            (mkHomeManagerModule { homePath = ./nixos-config/hosts/artemis/home.nix; })
+            # Home manager
+            (mkHomeManagerModule { configPath = ./nixos-config/hosts/daedalus/home.nix; })
           ];
         };
-      };
-
-      nixOnDroidConfigurations.daedalus = inputs.nix-on-droid.lib.nixOnDroidConfiguration {
-        pkgs = mkPkgs nod-nixpkgs "aarch64-linux" { };
-        extraSpecialArgs = { inherit inputs username; };
-        modules = [
-          # Use flake version of nixpkgs for nix shells and others
-          { nix.registry.nixpkgs.flake = nod-nixpkgs; }
-
-          ./nixos-config/hosts/daedalus/configuration.nix
-
-          # Home manager
-          (mkHomeManagerModule { configPath = ./nixos-config/hosts/daedalus/home.nix; })
-        ];
-      };
     };
 }

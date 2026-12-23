@@ -1,21 +1,23 @@
 {
   inputs,
   pkgs,
-  username,
+  flakePath,
   ...
 }:
 
 let
-  # TODO: Import flake-path like username
-  flake-path = "path:/home/${username}/dotfiles";
 
   # Script to get the diff of the current system with a new build
   nrdiff = pkgs.writeShellScriptBin "nrdiff" ''
-    nixos-rebuild build --flake ${flake-path} "$@" && dix last
+    nixos-rebuild build --flake ${flakePath} "$@" && dix last
   '';
 
   nrn = pkgs.writeShellScriptBin "nrn" ''
     nix run nixpkgs#"$@"
+  '';
+
+  nrnpy = pkgs.writeShellScriptBin "nrnpy" ''
+    nix run nixpkgs#python313Packages."$@"
   '';
 
   nrh = pkgs.writeShellScriptBin "nrh" ''
@@ -33,7 +35,10 @@ let
   nsn = pkgs.writeShellScriptBin "nsn" ''
     nix shell "''${@/#/nixpkgs#}"
   '';
-  # TODO: nsnpy (nixpkgs#python???Packages.)
+
+  nsnpy = pkgs.writeShellScriptBin "nsnpy" ''
+    nix shell "''${@/#/nixpkgs#python313Packages.}"
+  '';
 
   nsh = pkgs.writeShellScriptBin "nsh" ''
     nix shell "''${@/#/.#}"
@@ -57,39 +62,43 @@ in
 
     nrdiff # Custom diff command to rebuild and get the diff
 
-    nsn # nix shell nixpkgs# expand helper
-    nsh # nix shell .# expand helper (nix shell here)
+    nrn # nix run nixpkgs# expand helper
+    nrnpy # nix run nixpkgs#python313Packages expand helper
+    nrh # nix run .# expand helper (nix run here)
+
     nbn # nix build nixpkgs# expand helper
     nbh # nix build .# expand helper (nix build here)
-    nrn # nix run nixpkgs# expand helper
-    nrh # nix run .# expand helper (nix run here)
+
+    nsn # nix shell nixpkgs# expand helper
+    nsnpy # nix shell nixpkgs#python313Packages expand helper
+    nsh # nix shell .# expand helper (nix shell here)
   ];
 
   environment.shellAliases = {
     # Nix aliases
     nfu = "nix flake update";
 
-    nrt = "nixos-rebuild test --flake ${flake-path}";
-    nrts = "nixos-rebuild test --flake ${flake-path} 2> /dev/null"; # Suppress output
+    nrt = "nixos-rebuild test --flake ${flakePath}";
+    nrts = "nixos-rebuild test --flake ${flakePath} 2> /dev/null"; # Suppress output
     nrtm = "nixos-rebuild test 2>&1 | nixmate"; # Pipe error output to nixmate
-    nrte = "nixos-rebuild test --flake ${flake-path} && exit";
+    nrte = "nixos-rebuild test --flake ${flakePath} && exit";
 
-    nrs = "nixos-rebuild switch --flake ${flake-path}";
-    nrsm = "nixos-rebuild switch --flake ${flake-path} 2>&1 | nixmate"; # Pipe error output to nixmate
-    nrse = "nixos-rebuild switch --flake ${flake-path} && exit";
+    nrs = "nixos-rebuild switch --flake ${flakePath}";
+    nrsm = "nixos-rebuild switch --flake ${flakePath} 2>&1 | nixmate"; # Pipe error output to nixmate
+    nrse = "nixos-rebuild switch --flake ${flakePath} && exit";
 
-    nrb = "nixos-rebuild boot --flake ${flake-path}";
-    nrbm = "nixos-rebuild boot --flake ${flake-path} 2>&1 | nixmate"; # Pipe error output to nixmate
-    nrbb = "nixos-rebuild boot --flake ${flake-path} && reboot";
-    nrbs = "nixos-rebuild boot --flake ${flake-path} && shutdown -h now";
-    nrbe = "nixos-rebuild boot --flake ${flake-path} && exit";
+    nrb = "nixos-rebuild boot --flake ${flakePath}";
+    nrbm = "nixos-rebuild boot --flake ${flakePath} 2>&1 | nixmate"; # Pipe error output to nixmate
+    nrbb = "nixos-rebuild boot --flake ${flakePath} && reboot";
+    nrbs = "nixos-rebuild boot --flake ${flakePath} && shutdown -h now";
+    nrbe = "nixos-rebuild boot --flake ${flakePath} && exit";
 
     nd = "nix develop";
     ns = "nix shell";
     nb = "nix build";
 
     # Get option from main flake
-    no = "nixos-option --flake ${flake-path}";
+    no = "nixos-option --flake ${flakePath}";
 
     # Multiverse aliases
     mrn = "mvs run";

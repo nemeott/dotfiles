@@ -2,6 +2,7 @@
   inputs,
   lib,
   username,
+  flakePath,
   ...
 }:
 
@@ -9,8 +10,6 @@ let
   dotfilesPath = ../../..;
 
   secrets = import ../../secrets.nix;
-
-  flake-path = "path:/data/data/com.termux.nix/files/home/dotfiles";
 in
 {
   imports = [
@@ -77,23 +76,23 @@ in
   home.shellAliases = {
     nfu = "nix flake update";
 
-    nrt = "nixos-rebuild test --flake ${flake-path}";
-    nrts = "nixos-rebuild test --flake ${flake-path} 2> /dev/null"; # Suppress output
+    nrt = "nixos-rebuild test --flake ${flakePath}";
+    nrts = "nixos-rebuild test --flake ${flakePath} 2> /dev/null"; # Suppress output
     nrtm = "nixos-rebuild test 2>&1 | nixmate"; # Pipe error output to nixmate
 
-    nrs = "nixos-rebuild switch --flake ${flake-path}";
-    nrsm = "nixos-rebuild switch --flake ${flake-path} 2>&1 | nixmate"; # Pipe error output to nixmate
+    nrs = "nixos-rebuild switch --flake ${flakePath}";
+    nrsm = "nixos-rebuild switch --flake ${flakePath} 2>&1 | nixmate"; # Pipe error output to nixmate
 
-    nrb = "nixos-rebuild boot --flake ${flake-path}";
-    nrbm = "nixos-rebuild boot --flake ${flake-path} 2>&1 | nixmate"; # Pipe error output to nixmate
-    nrbb = "nixos-rebuild boot --flake ${flake-path} && reboot";
-    nrbs = "nixos-rebuild boot --flake ${flake-path} && shutdown -h now";
+    nrb = "nixos-rebuild boot --flake ${flakePath}";
+    nrbm = "nixos-rebuild boot --flake ${flakePath} 2>&1 | nixmate"; # Pipe error output to nixmate
+    nrbb = "nixos-rebuild boot --flake ${flakePath} && reboot";
+    nrbs = "nixos-rebuild boot --flake ${flakePath} && shutdown -h now";
 
     nd = "nix develop";
     nb = "nix build";
 
     # Get option from main flake
-    no = "nixos-option --flake ${flake-path}";
+    no = "nixos-option --flake ${flakePath}";
 
     #
     # Old aliases for nix-shell and nix-build

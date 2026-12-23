@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+_:
 
 let
   secrets = import ../../../secrets.nix;
