@@ -20,6 +20,8 @@
       iconTheme = lib.mkForce {
         name = "Papirus-Dark";
         package = pkgs.papirus-icon-theme;
+        # name = "BeautyLine";
+        # package = pkgs.beauty-line-icon-theme;
       };
       # Already applied in Niri
       cursorTheme = {

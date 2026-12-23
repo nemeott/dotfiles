@@ -28,7 +28,15 @@ in
 
   programs = {
     # Application launcher
-    fuzzel.enable = true;
+    fuzzel = {
+      enable = true;
+      settings = {
+        main = {
+          icon-theme = "Papirus-Dark";
+          # icon-theme = "BeautyLine";
+        };
+      };
+    };
 
     # Screen locker
     swaylock = {
