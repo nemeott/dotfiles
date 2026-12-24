@@ -10,15 +10,16 @@
 // https://yalter.github.io/niri/Configuration:-Input
 input {
     keyboard {
+        // Set in NixOS, which propagates here by default
         xkb {
             // You can set rules, model, layout, variant and options.
             // For more information, see xkeyboard-config(7).
-            model "chromebook"
+            // model "chromebook"
 
             // For example:
             // layout "us,ru"
             // options "grp:win_space_toggle,compose:ralt,ctrl:nocaps"
-            layout "us"
+            // layout "us"
 
             // If this section is empty, niri will fetch xkb settings
             // from org.freedesktop.locale1. You can control these using

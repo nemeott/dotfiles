@@ -1,7 +1,14 @@
-# Extracted from chrome-device.nix
+# Icarus: Acer Chromebook Spin 713 (CP713-3W)
 _:
 
 {
+  # xkb model for the Chromebook keyboard
+  services.xserver.xkb = {
+    model = "chromebook";
+    layout = "us";
+    variant = "";
+  };
+
   # Makes touchpad disable while typing work (probably?)
   # Optional, but makes sure that when you type the make palm rejection work with keyd
   # https://github.com/rvaiya/keyd/issues/723
