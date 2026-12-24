@@ -74,16 +74,48 @@ let
   };
 in
 {
-  # ! TODO: Enable?
-  # # Initialize rtk
-  # home.activation.rtkPi = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-  #   run ${pkgs.rtk}/bin/rtk rtk init --agent pi --global
-  # '';
+  home = {
 
-  # The sandbox refuses to start if declared paths don't exist
-  home.activation.piSettings = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-    run mkdir -p $HOME/.pi/agent $HOME/.npm
-  '';
+    # ! TODO: Enable?
+    # # Initialize rtk
+    # home.activation.rtkPi = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    #   run ${pkgs.rtk}/bin/rtk rtk init --agent pi --global
+    # '';
+
+    # The sandbox refuses to start if declared paths don't exist
+    activation.piSettings = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+      run mkdir -p $HOME/.pi/agent $HOME/.npm
+    '';
+
+    # npm min-release-age: 7-day cooldown for all npm packages (supply-chain protection)
+    # https://www.nodejs-security.com/blog/hardening-your-npm-pnpm-config-for-shai-hulud
+    file.".npmrc".text = ''
+      # npm security best practices
+      # Source: https://github.com/lirantal/npm-security-best-practices
+
+      # SECURITY: do not run any lifecycle scripts (preinstall, install, postinstall, etc.) for dependencies.
+      # Postinstall scripts are the classic malware delivery vector - a transitive dep can execute
+      # arbitrary code on your machine during `npm install` without you ever running its code at runtime.
+      ignore-scripts=true
+
+      # SECURITY: reject git-source dependencies (git+ssh://, github:owner/repo, etc.).
+      # Git deps can ship their own .npmrc that overrides the path to the npm binary, achieving arbitrary code
+      # execution at install time - bypassing ignore-scripts entirely. This will be the default in npm 12.
+      allow-git=none
+
+      # SECURITY: refuse to install package versions younger than 30 days.
+      # Gives the community time to spot and yank hijacked releases before they reach your install.
+      # Value is in days.
+      # min-release-age=30
+      min-release-age=10
+
+      # Extra hardening
+      save-exact=true
+      engine-strict=true
+      strict-ssl=true
+      audit-level=high
+    '';
+  };
 
   programs.pi-coding-agent = {
     enable = true;
@@ -184,53 +216,12 @@ in
                 };
               };
 
-              # unsloth / Inkling 2 Mini
-              "inkling-2-mini" = {
-                contextSize = 65536;
-                samplingParams = {
-                  temperature = 1.0;
-                  top_p = 1.0;
-                  top_k = 0;
-                  min_p = 0.0;
-                };
-              };
-
-              # unsloth / Qwen 3 Coder 30B A3B Instruct
-              "qwen-3-coder-30B-A3B-instruct" = {
-                contextSize = 65536;
-                samplingParams = {
-                  temperature = 0.7;
-                  top_p = 0.8;
-                  top_k = 20;
-                  min_p = 0.0;
-                  repeat_penalty = 1.05;
-                };
-              };
-
               # empero-ai / Qwen 3.8 35B A3B
-              # Thinking model
               "qwen-3.8-35B-A3B" = {
-                contextSize = 65536;
-                # contextSize = 131072;
-                # contextSize = 262144;
+                contextSize = 131072;
+                reasoning = true; # TODO: Needed?
                 reasoning-format = "deepseek"; # Keep reasoning separate from final response
                 maxTokens = 16384; # More tokens for thinking
-                # reasoning = true; # TODO: Needed?
-                samplingParams = {
-                  temperature = 0.6;
-                  top_p = 0.95;
-                  top_k = 20;
-                };
-              };
-
-              # empero-ai / Qwen 3.8 35B A3B
-              # Thinking model
-              "qwen-3.8-35B-A3B-thinking" = {
-                # contextSize = 65536;
-                contextSize = 131072;
-                # contextSize = 262144;
-                maxTokens = 16384; # More tokens for thinking
-                # reasoning = true; # TODO: Needed?
                 samplingParams = {
                   temperature = 0.6;
                   top_p = 0.95;
@@ -266,6 +257,18 @@ in
 
                   min_p = 0.01;
                   repeat_penalty = 1.0;
+                };
+              };
+
+              # unsloth / Qwen 3 Coder 30B A3B Instruct
+              "qwen-3-coder-30B-A3B-instruct" = {
+                contextSize = 65536;
+                samplingParams = {
+                  temperature = 0.7;
+                  top_p = 0.8;
+                  top_k = 20;
+                  min_p = 0.0;
+                  repeat_penalty = 1.05;
                 };
               };
             };

@@ -13,7 +13,7 @@
     imagemagick
 
     # Image viewer
-    vipsdisp
+    pix
 
     # File manager
     nemo-with-extensions
