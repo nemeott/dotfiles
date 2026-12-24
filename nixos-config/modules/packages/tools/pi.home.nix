@@ -91,6 +91,9 @@ in
     settings = {
       enableInstallTelemetry = false;
 
+      # Disable auto compaction for pi-voluntary-compaction
+      compaction.enabled = false;
+
       # TODO: JIT compile plugins (use bolt plugins)
       packages = [
         # TODO: Delete sends to trash?
@@ -100,7 +103,8 @@ in
 
         # Quality of life
         "npm:pi-double-esc" # Prevent accidental aborts
-        "npm:@sting8k/pi-vcc" # Algorithmic compaction
+        # "npm:@sting8k/pi-vcc" # Algorithmic compaction
+        "npm:pi-voluntary-compaction" # No compaction, just go back with knowledge
         "npm:pi-rg-fd" # Use rg and fd instead of grep and find
         # "npm:pi-rust-cli-tools" # Replace grep, find, etc. with rg, fd, etc.
         "npm:pi-workspace-history" # jj-based workspace history
@@ -116,12 +120,12 @@ in
         # "npm:@quintinshaw/pi-dynamic-workflows" # Complex sub-agents for longer tasks
 
         "npm:pi-hermes-memory"
-        "npm:openwiki"
+        # "npm:openwiki"
 
         # "npm:chisle"
 
         "npm:pi-rtk-optimizer"
-        "npm:pi-tool-display"
+        # "npm:pi-tool-display"
 
         # Visual
         "npm:pi-token-speed" # Token speed stats
