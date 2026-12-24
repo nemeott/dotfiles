@@ -123,6 +123,11 @@ in
     settings = {
       enableInstallTelemetry = false;
 
+      # Startup model + thinking level (https://pi.dev docs: settings.md)
+      defaultProvider = "ik_llama";
+      defaultModel = "qwen-4-35B-A3B";
+      defaultThinkingLevel = "high";
+
       # Disable auto compaction for pi-voluntary-compaction
       compaction.enabled = false;
 
