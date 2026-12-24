@@ -12,6 +12,7 @@ in
     ../modules/desktop/catppuccin.home.nix
     ../modules/desktop/niri.home.nix
     # ../modules/desktop/umbriel.home.nix
+    ../modules/desktop/vicinae.home.nix
     ../modules/desktop/noctalia.home.nix
     ../modules/packages/cli/cli.home.nix
     ../modules/packages/dev/dev.home.nix

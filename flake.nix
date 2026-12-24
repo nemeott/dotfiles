@@ -48,6 +48,10 @@
     pi-bolt.url = "github:Shrub24/Pi-Bolt.nix";
     pi-bolt.inputs.nixpkgs.follows = "nixpkgs";
 
+    vicinae.url = "github:vicinaehq/vicinae";
+    vicinae-extensions.url = "github:vicinaehq/extensions";
+    vicinae-extensions.inputs.nixpkgs.follows = "nixpkgs";
+
     agent-sandbox.url = "github:archie-judd/agent-sandbox.nix";
     agent-sandbox.inputs.nixpkgs.follows = "nixpkgs";
 

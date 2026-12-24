@@ -467,7 +467,8 @@ binds {
 
     // Open apps
     Mod+T hotkey-overlay-title="Foot" { spawn "foot"; }
-    Mod+D hotkey-overlay-title="Fuzzel" { spawn "fuzzel"; }
+    // Mod+D hotkey-overlay-title="Fuzzel" { spawn "fuzzel"; }
+    Mod+D hotkey-overlay-title="Vicinae" { spawn "vicinae" "toggle"; }
     Mod+Z hotkey-overlay-title="Zed" { spawn "zeditor"; }
     Mod+Shift+Z hotkey-overlay-title="Zen Browser" { spawn "zen-beta"; }
     Mod+H hotkey-overlay-title="Helium" { spawn "helium"; }

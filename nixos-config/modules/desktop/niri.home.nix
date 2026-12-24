@@ -27,16 +27,17 @@ in
   };
 
   programs = {
-    # Application launcher
-    fuzzel = {
-      enable = true;
-      settings = {
-        main = {
-          icon-theme = "Papirus-Dark";
-          # icon-theme = "BeautyLine";
-        };
-      };
-    };
+    # # Replaced by Vicinae
+    # # Application launcher
+    # fuzzel = {
+    #   enable = true;
+    #   settings = {
+    #     main = {
+    #       icon-theme = "Papirus-Dark";
+    #       # icon-theme = "BeautyLine";
+    #     };
+    #   };
+    # };
 
     # Screen locker
     swaylock = {
@@ -44,6 +45,8 @@ in
       settings.color = lib.mkDefault "000000"; # Pure black for battery saving (override Catppuccin)
     };
   };
+
+  # imports = [ ./swayidle.nix ];
 
   services.swayidle =
     let
