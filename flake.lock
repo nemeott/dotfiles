@@ -71,6 +71,24 @@
         "type": "gitlab"
       }
     },
+    "flake-parts": {
+      "inputs": {
+        "nixpkgs-lib": "nixpkgs-lib"
+      },
+      "locked": {
+        "lastModified": 1772408722,
+        "narHash": "sha256-rHuJtdcOjK7rAHpHphUb1iCvgkU3GpfvicLMwwnfMT0=",
+        "owner": "hercules-ci",
+        "repo": "flake-parts",
+        "rev": "f20dc5d9b8027381c474144ecabc9034d6a839a3",
+        "type": "github"
+      },
+      "original": {
+        "owner": "hercules-ci",
+        "repo": "flake-parts",
+        "type": "github"
+      }
+    },
     "flake-utils": {
       "inputs": {
         "systems": "systems"
@@ -122,6 +140,25 @@
       "original": {
         "owner": "nix-community",
         "repo": "home-manager",
+        "type": "github"
+      }
+    },
+    "ik_llama": {
+      "inputs": {
+        "flake-parts": "flake-parts",
+        "nixpkgs": ["nixpkgs"]
+      },
+      "locked": {
+        "lastModified": 1797962617,
+        "narHash": "sha256-crvEpSoI8SPFdm56HoaGmd+KzWmiBiGJcDTNb2hsWiw=",
+        "owner": "ikawrakow",
+        "repo": "ik_llama.cpp",
+        "rev": "4b410dc16a0a1a2857d2744f7e29f3e4a2145273",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ikawrakow",
+        "repo": "ik_llama.cpp",
         "type": "github"
       }
     },
@@ -322,6 +359,21 @@
         "type": "github"
       }
     },
+    "nixpkgs-lib": {
+      "locked": {
+        "lastModified": 1772328832,
+        "narHash": "sha256-e+/T/pmEkLP6BHhYjx6GmwP5ivonQQn0bJdH9YrRB+Q=",
+        "owner": "nix-community",
+        "repo": "nixpkgs.lib",
+        "rev": "c185c7a5e5dd8f9add5b2f8ebeff00888b070742",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-community",
+        "repo": "nixpkgs.lib",
+        "type": "github"
+      }
+    },
     "nixpkgs_2": {
       "locked": {
         "lastModified": 1796840808,
@@ -500,6 +552,7 @@
         "firefox-addons": "firefox-addons",
         "helium-flake": "helium-flake",
         "home-manager": "home-manager",
+        "ik_llama": "ik_llama",
         "models": "models",
         "multiverse": "multiverse",
         "nix-index-database": "nix-index-database",

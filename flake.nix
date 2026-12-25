@@ -51,6 +51,9 @@
     agent-sandbox.url = "github:archie-judd/agent-sandbox.nix";
     agent-sandbox.inputs.nixpkgs.follows = "nixpkgs";
 
+    ik_llama.url = "github:ikawrakow/ik_llama.cpp";
+    ik_llama.inputs.nixpkgs.follows = "nixpkgs";
+
     nixpkgs-cake-autorate.url = "github:nemeott/nixpkgs/cake-autorate-init";
     # nixpkgs-my-yazi-plugins.url = "github:nemeott/nixpkgs/my-yazi-plugins";
 

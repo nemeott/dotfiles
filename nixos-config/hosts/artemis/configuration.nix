@@ -56,6 +56,7 @@
     ../../modules/packages/apps/messaging.nix
     ../../modules/packages/core/nix.nix
     ../../modules/packages/tools/pi.nix
+    ../../modules/packages/tools/llms.nix
     ../../modules/packages/apps/productivity.nix
     ../../modules/packages/browsers/zen-browser.nix
 

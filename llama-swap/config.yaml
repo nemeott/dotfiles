@@ -1,0 +1,55 @@
+# llama-swap config
+
+models:
+  qwen-4-35B-A3B:
+    cmd: >
+      llama-server -m /home/nathan/LLMs/models/Qwen4-35B-A3B/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf
+      --defer-ple --defer-experts
+      --fit --fit-margin 1024
+      --ctx-size 131072
+      -cnv --mlock -t 10 -tb 12
+      --jinja
+      --port ${PORT}
+  qwen-4-35B-A3B-lora:
+    cmd: >
+      llama-server -m /home/nathan/LLMs/models/Qwen4-35B-A3B/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf
+      --lora /home/nathan/LLMs/models/Qwen4-35B-A3B/Qwen4-35B-A3B-pi-adapted-lora-F16.gguf
+      --defer-ple --defer-experts
+      --fit --fit-margin 1024
+      --ctx-size 131072
+      -cnv --mlock -t 10 -tb 12
+      --jinja
+      --port ${PORT}
+  qwen-4-35B-A3B-2:
+    cmd: >
+      llama-server -m /home/nathan/LLMs/models/Qwen4-35B-A3B/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf
+      --fit --fit-margin 1024
+      --ctx-size 131072
+      -cnv --mlock -t 10 -tb 12
+      --jinja
+      --port ${PORT}
+  qwen-4-35B-A3B-3:
+    cmd: >
+      llama-server -m /home/nathan/LLMs/models/Qwen4-35B-A3B/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf
+      --fit
+      --ctx-size 131072
+      -cnv --mlock -t 10 -tb 12
+      --jinja
+      --port ${PORT}
+  qwen-3.8-35B-A3B:
+    cmd: >
+      llama-server -m /home/nathan/LLMs/models/Qwen3.8-35B-A3B/Qwen3.8-35B-A3B-Q4_K_M.gguf
+      --fit
+      --ctx-size 131072
+      -cnv --mlock -t 8 -tb 12
+      --jinja
+      --port ${PORT}
+
+  # qwen-3-coder-30B-A3B-instruct:
+  #   cmd: /home/nathan/LLMs/ik_llama.cpp/build/bin/llama-server -m /home/nathan/LLMs/models/unsloth--Qwen3-Coder-30B-A3B-Instruct-GGUF/Qwen3-Coder-30B-A3B-Instruct-Q4_K_M.gguf --fit --ctx-size 65536 --flash-attn on --cache-type-k q8_0 --cache-type-v q8_0 --mlock -t 16 --jinja --port ${PORT}
+
+  # qwen-3.8-35B-A3B-isvalorum:
+  #   cmd: /home/nathan/LLMs/ik_llama.cpp/build/bin/llama-server -m /home/nathan/LLMs/models/IsValorum--Qwen3.8-35B-A3B-Distill-MTP-APEX-I-MiniPlus-V2.1-Abliterated-GGUF/Qwen3.8-35B-A3B-Distill.APEX-I-MiniPlus-V2.1-Abliterated.gguf -md /home/nathan/LLMs/models/IsValorum--Qwen3.8-35B-A3B-Distill-MTP-APEX-I-MiniPlus-V2.1-Abliterated-GGUF/mtp-Qwen3.8-35B-A3B-Distill-Q8_0.gguf --spec-type mtp:n_max=1,p_min=0.0 --jinja --chat-template-file /home/nathan/LLMs/models/IsValorum--Qwen3.8-35B-A3B-Distill-MTP-APEX-I-MiniPlus-V2.1-Abliterated-GGUF/chat_template.jinja --reasoning-effort medium --flash-attn on --cache-type-k q8_0 --cache-type-v q8_0 -t 16 --port ${PORT}
+
+  # glm-4.7-flash:
+  #   cmd: /home/nathan/LLMs/ik_llama.cpp/build/bin/llama-server -m /home/nathan/LLMs/models/unsloth--GLM-4.7-Flash-GGUF/GLM-4.7-Flash-Q4_K_M.gguf --fit --ctx-size 65536 --mlock -t 16 --jinja --port ${PORT}
