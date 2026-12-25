@@ -23,7 +23,7 @@ order = [ "default" ]
     [bar.default]
     auto_hide = false
     auto_hide_delay_ms = 0
-    background_opacity = 0.5
+    background_opacity = 0.65
     border = "outline_variant"
     border_width = 0.0
     capsule = true

@@ -56,6 +56,7 @@
     ../../modules/packages/apps/messaging.nix
     ../../modules/packages/core/nix.nix
     ../../modules/packages/ai/comfyui.nix
+    ../../modules/packages/ai/llms.nix
     ../../modules/packages/ai/pi.nix
     ../../modules/packages/tools/tailscale.nix
     ../../modules/packages/apps/productivity.nix

@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "solidcraft": {
+      "command": "/nix/store/2dw4ybsknrn9iijdkhwflnva313ra7x4-solidcraft-0.59.0/bin/solidcraft",
+      "args": ["mcp", "--connect", "127.0.0.1:27891", "--allow-path", "/home/nathan/solidcraft"]
+    }
+  }
+}
+

@@ -55,6 +55,9 @@
     agent-sandbox.url = "github:archie-judd/agent-sandbox.nix";
     agent-sandbox.inputs.nixpkgs.follows = "nixpkgs";
 
+    ik_llama.url = "github:ikawrakow/ik_llama.cpp";
+    ik_llama.inputs.nixpkgs.follows = "nixpkgs";
+
     comfyui-nix.url = "github:utensils/comfyui-nix";
     # comfyui-nix.inputs.nixpkgs.follows = "nixpkgs";
 
