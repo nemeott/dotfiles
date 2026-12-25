@@ -103,10 +103,14 @@
         nixpkgsInput: system:
         {
           extraOverlays ? [ ],
+          extraConfig ? { },
         }:
         import nixpkgsInput {
           inherit system;
-          config.allowUnfree = true;
+          config = {
+            allowUnfree = true;
+          }
+          // extraConfig;
           overlays = mkOverlays system ++ extraOverlays;
         };
 
@@ -159,7 +163,9 @@
             specialArgs = { inherit inputs username flakePath; };
             modules = [
               {
-                nixpkgs.pkgs = mkPkgs nixpkgs "x86_64-linux" { };
+                nixpkgs.pkgs = mkPkgs nixpkgs "x86_64-linux" {
+                  extraConfig.cudaCapabilities = [ "8.9" ]; # Optimize CUDA packages for 40xx
+                };
 
                 # Use flake version of nixpkgs for nix shells and others
                 nix.registry.nixpkgs.flake = nixpkgs;

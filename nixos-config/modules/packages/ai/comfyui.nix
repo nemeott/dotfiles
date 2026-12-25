@@ -10,7 +10,7 @@
     enable = true;
 
     gpuSupport = "cuda";
-    cudaCapabilities = [ "8.9" ]; # Optimize system CUDA packages for RTX 40xx
+    # cudaCapabilities = [ "8.9" ]; # Optimize system CUDA packages for RTX 40xx (defined in the flake)
 
     listenAddress = "0.0.0.0"; # Used by Tailscale
     port = 8188;
