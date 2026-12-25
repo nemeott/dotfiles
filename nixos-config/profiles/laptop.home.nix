@@ -15,8 +15,8 @@ in
     ../modules/desktop/vicinae.home.nix
     ../modules/desktop/noctalia.home.nix
     ../modules/packages/cli/cli.home.nix
+    ../modules/packages/ai/pi.home.nix
     ../modules/packages/dev/dev.home.nix
-    ../modules/packages/tools/pi.home.nix
     ../modules/packages/dev/yazi.home.nix
     ../modules/packages/dev/zed.home.nix
     ../modules/packages/browsers/zen-browser.home.nix

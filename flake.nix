@@ -55,6 +55,9 @@
     agent-sandbox.url = "github:archie-judd/agent-sandbox.nix";
     agent-sandbox.inputs.nixpkgs.follows = "nixpkgs";
 
+    comfyui-nix.url = "github:utensils/comfyui-nix";
+    # comfyui-nix.inputs.nixpkgs.follows = "nixpkgs";
+
     nixpkgs-cake-autorate.url = "github:nemeott/nixpkgs/cake-autorate-init";
     # nixpkgs-my-yazi-plugins.url = "github:nemeott/nixpkgs/my-yazi-plugins";
 

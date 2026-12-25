@@ -183,6 +183,7 @@ in
                 # Output length: Qwen suggests up to 262,144 tokens for reasoning and 131,072 for the final response on agentic tasks.
                 # contextSize = 1048576;
                 # maxTokens = 262144;
+                # ! TODO: MORE?
                 contextSize = 131072;
                 # maxTokens = ;
                 # TODO: Double check these are being applied
@@ -194,7 +195,8 @@ in
                   top_k = 20;
                   min_p = 0.0;
                   presence_penalty = 0.0;
-                  repeat_penalty = 1.0;
+                  # repeat_penalty = 1.0; # TODO: Test 1.05?
+                  repeat_penalty = 1.05;
                 };
 
                 samplingParamsByThinkingLevel = {

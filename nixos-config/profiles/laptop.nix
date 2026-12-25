@@ -1,9 +1,5 @@
 # Shared NixOS laptop configuration for icarus + artemis
-{
-  lib,
-  pkgs,
-  ...
-}:
+{ pkgs, ... }:
 
 {
   fileSystems."/".options = [
