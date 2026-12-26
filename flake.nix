@@ -49,6 +49,7 @@
     pi-bolt.inputs.nixpkgs.follows = "nixpkgs";
 
     vicinae.url = "github:vicinaehq/vicinae";
+    # vicinae.inputs.nixpkgs.follows = "nixpkgs"; # Use binary cache
     vicinae-extensions.url = "github:vicinaehq/extensions";
     vicinae-extensions.inputs.nixpkgs.follows = "nixpkgs";
 
@@ -59,7 +60,7 @@
     ik_llama.inputs.nixpkgs.follows = "nixpkgs";
 
     comfyui-nix.url = "github:utensils/comfyui-nix";
-    # comfyui-nix.inputs.nixpkgs.follows = "nixpkgs";
+    # comfyui-nix.inputs.nixpkgs.follows = "nixpkgs"; # Use binary cache
 
     nixpkgs-cake-autorate.url = "github:nemeott/nixpkgs/cake-autorate-init";
     # nixpkgs-my-yazi-plugins.url = "github:nemeott/nixpkgs/my-yazi-plugins";

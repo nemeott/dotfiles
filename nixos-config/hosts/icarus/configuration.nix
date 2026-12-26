@@ -36,38 +36,14 @@
     ./hardware/chrome-bluetooth.nix # Bluetooth fix to work around rfkill issue and noctalia toggle bug
     ./hardware/chrome-keyboard.nix # Custom keymap for Chromebook keyboard (with keyd)
 
+    # Zram or Zswap
+    ../../modules/hardware/zram.nix
+    # ../../modules/hardware/zswap.nix
+
     # Shared laptop profile
     ../../profiles/laptop.nix
 
-    # Modules
-    ../../modules/desktop/greeter.nix
-    ../../modules/hardware/zram.nix
-    # ../../modules/hardware/zswap.nix
-    ../../modules/system/brightness-control.nix
-    ../../modules/system/user.nix
-    ../../modules/desktop/catppuccin.nix
-    # ../../modules/desktop/cinnamon.nix
-    ../../modules/desktop/niri.nix
-    # ../../modules/desktop/umbriel.nix
-    ../../modules/desktop/noctalia.nix
-    ../../modules/network/networking.nix
-    ../../modules/hardware/audio.nix
-
-    # Packages
-    ../../modules/packages/core/base.nix
-    ../../modules/packages/cli/cli.nix
-    ../../modules/packages/dev/dev.nix
-    ../../modules/packages/browsers/firefox.nix
-    ../../modules/packages/core/fonts.nix
-    ../../modules/packages/browsers/helium-browser.nix
-    ../../modules/packages/media/media.nix
-    ../../modules/packages/apps/messaging.nix
-    ../../modules/packages/core/nix.nix
-    ../../modules/packages/ai/pi.nix
-    ../../modules/packages/tools/tailscale.nix
-    ../../modules/packages/apps/productivity.nix
-    ../../modules/packages/browsers/zen-browser.nix
-
+    # Individual
     ../../modules/packages/tools/docker.nix
     # ../../modules/packages/tools/slurm.nix
   ];

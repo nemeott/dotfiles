@@ -2,6 +2,36 @@
 { pkgs, ... }:
 
 {
+  imports = [
+    # Modules
+    ../modules/desktop/catppuccin.nix
+    # ../modules/desktop/cinnamon.nix
+    ../modules/desktop/greeter.nix
+    ../modules/desktop/niri.nix
+    ../modules/desktop/noctalia.nix
+    # ../modules/desktop/umbriel.nix
+    ../modules/desktop/vicinae.nix
+    ../modules/hardware/audio.nix
+    ../modules/network/networking.nix
+    ../modules/system/brightness-control.nix
+    ../modules/system/user.nix
+
+    # Packages
+    ../modules/packages/ai/pi.nix
+    ../modules/packages/apps/messaging.nix
+    ../modules/packages/apps/productivity.nix
+    ../modules/packages/browsers/firefox.nix
+    ../modules/packages/browsers/helium-browser.nix
+    ../modules/packages/browsers/zen-browser.nix
+    ../modules/packages/cli/cli.nix
+    ../modules/packages/core/base.nix
+    ../modules/packages/core/fonts.nix
+    ../modules/packages/core/nix.nix
+    ../modules/packages/dev/dev.nix
+    ../modules/packages/media/media.nix
+    ../modules/packages/tools/tailscale.nix
+  ];
+
   fileSystems."/".options = [
     "noatime" # Disable access time updates for better performance (not usually needed by modern programs)
     "commit=15" # Flush ext4 journal to disk less to reduce write operations (5s default)
