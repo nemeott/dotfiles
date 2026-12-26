@@ -1,4 +1,5 @@
 # Artemis: ROG Zephyrus G14 GA402XV (ASUS)
+
 {
   # xkb model for the ASUS laptop keyboard
   services.xserver.xkb = {
@@ -23,4 +24,3 @@
     };
   };
 }
-

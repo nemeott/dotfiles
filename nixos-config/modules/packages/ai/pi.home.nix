@@ -125,7 +125,7 @@ in
 
       # Startup model + thinking level (https://pi.dev docs: settings.md)
       defaultProvider = "ik_llama";
-      defaultModel = "qwen-4-35B-A3B";
+      defaultModel = "qwen-4-35B-A3B-lora";
       defaultThinkingLevel = "high";
 
       # Disable auto compaction for pi-voluntary-compaction

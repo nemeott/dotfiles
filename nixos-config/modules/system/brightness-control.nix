@@ -43,13 +43,13 @@
           device="${config.hardware.backlight.device}"
           value=$(brightnessctl --device="$device" -m 2>/dev/null | cut -d, -f3)
           percent=$(brightnessctl --device="$device" -m 2>/dev/null | cut -d, -f4 | sed 's/%//')
-          if [ "$value" -eq 0 ]; then
+          if [ "$value" -eq 0 ]; then # 1
               brightnessctl --device="$device" set 1
-          elif [ "$value" -eq 1 ]; then
-              brightnessctl --device="$device" set 1%
-          elif [ "$percent" -eq 1 ]; then
+          elif [ "$percent" -eq 1 ]; then # 3 (comes before 2 in case device only uses brightness scale of 100)
               brightnessctl --device="$device" set 5%
-          else
+          elif [ "$value" -eq 1 ]; then # 2
+              brightnessctl --device="$device" set 1%
+          else # 4
               brightnessctl --device="$device" set +5%
           fi
         '';

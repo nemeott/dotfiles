@@ -54,6 +54,7 @@
     ../../modules/packages/browsers/helium-browser.nix
     ../../modules/packages/media/media.nix
     ../../modules/packages/apps/messaging.nix
+    ../../modules/packages/apps/minecraft.nix
     ../../modules/packages/core/nix.nix
     ../../modules/packages/ai/comfyui.nix
     ../../modules/packages/ai/llms.nix
