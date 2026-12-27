@@ -47,6 +47,7 @@ let
     rwDirs = [
       "$HOME/.pi"
       "$HOME/.npm"
+      "$HOME/.npmrc"
     ];
     rwFiles = [
       # rtk history and recall
@@ -128,8 +129,11 @@ in
       defaultModel = "qwen-4-35B-A3B-lora";
       defaultThinkingLevel = "high";
 
-      # Disable auto compaction for pi-voluntary-compaction
-      compaction.enabled = false;
+      # # Disable auto compaction for pi-voluntary-compaction
+      # compaction.enabled = false;
+
+      # Reduce reserve tokens since no model summary is written (recommended by author)
+      compaction.reserveTokens = 8192;
 
       # TODO: JIT compile plugins (use bolt plugins)
       packages = [
@@ -141,7 +145,8 @@ in
         # Quality of life
         "npm:pi-double-esc" # Prevent accidental aborts
         # "npm:@sting8k/pi-vcc" # Algorithmic compaction
-        "npm:pi-voluntary-compaction" # No compaction, just go back with knowledge
+        # "npm:pi-voluntary-compaction" # No compaction, just go back with knowledge
+        "npm:@foliox/transparent-compact-pi" # Peer-reviewed research on compaction
         "npm:pi-rg-fd" # Use rg and fd instead of grep and find
         # "npm:pi-rust-cli-tools" # Replace grep, find, etc. with rg, fd, etc.
         "npm:pi-workspace-history" # jj-based workspace history
@@ -197,6 +202,130 @@ in
                   presence_penalty = 0.0;
                   # repeat_penalty = 1.0; # TODO: Test 1.05?
                   repeat_penalty = 1.05;
+                };
+
+                samplingParamsByThinkingLevel = {
+                  "off" = {
+                    temperature = 0.7;
+                    top_p = 0.8;
+                    top_k = 20;
+                    min_p = 0.0;
+                    presence_penalty = 1.5;
+                    repeat_penalty = 1.0;
+                  };
+                };
+              };
+              # unsloth / Qwen 4 35B A3B
+              "qwen-4-35B-A3B-vision" = {
+                # Native context length: up to 1,048,576 tokens
+                # Output length: Qwen suggests up to 262,144 tokens for reasoning and 131,072 for the final response on agentic tasks.
+                # contextSize = 1048576;
+                # maxTokens = 262144;
+                # ! TODO: MORE?
+                contextSize = 131072;
+                # maxTokens = ;
+                # TODO: Double check these are being applied
+                reasoning = true; # TODO: Needed?
+                reasoning-format = "deepseek"; # Keep reasoning separate from final response
+                samplingParams = {
+                  temperature = 1.0;
+                  top_p = 0.95;
+                  top_k = 20;
+                  min_p = 0.0;
+                  presence_penalty = 0.0;
+                  # repeat_penalty = 1.0; # TODO: Test 1.05?
+                  repeat_penalty = 1.05;
+                };
+
+                samplingParamsByThinkingLevel = {
+                  "off" = {
+                    temperature = 0.7;
+                    top_p = 0.8;
+                    top_k = 20;
+                    min_p = 0.0;
+                    presence_penalty = 1.5;
+                    repeat_penalty = 1.0;
+                  };
+                };
+
+                # Disable unsupported thinking modes
+                # ! TODO: These still show up
+                thinkingLevelMap = {
+                  off = "off";
+                  minimal = null;
+                  low = "low";
+                  medium = null;
+                  high = "high";
+                  xhigh = "xhigh";
+                  max = null;
+                };
+              };
+
+              # unsloth / Qwen 4 35B A3B
+              "qwen-4-35B-A3B-lora" = {
+                # Native context length: up to 1,048,576 tokens
+                # Output length: Qwen suggests up to 262,144 tokens for reasoning and 131,072 for the final response on agentic tasks.
+                # contextSize = 1048576;
+                # maxTokens = 262144;
+                # ! TODO: MORE?
+                contextSize = 131072;
+                # maxTokens = ;
+                # TODO: Double check these are being applied
+                reasoning = true; # TODO: Needed?
+                reasoning-format = "deepseek"; # Keep reasoning separate from final response
+                samplingParams = {
+                  temperature = 1.0;
+                  top_p = 0.95;
+                  top_k = 20;
+                  min_p = 0.0;
+                  presence_penalty = 0.0;
+                  repeat_penalty = 1.0; # TODO: Test 1.05?
+                  # repeat_penalty = 1.05;
+                };
+
+                samplingParamsByThinkingLevel = {
+                  "off" = {
+                    temperature = 0.7;
+                    top_p = 0.8;
+                    top_k = 20;
+                    min_p = 0.0;
+                    presence_penalty = 1.5;
+                    repeat_penalty = 1.0;
+                  };
+                };
+
+                # Disable unsupported thinking modes
+                # ! TODO: These still show up
+                thinkingLevelMap = {
+                  off = "off";
+                  minimal = null;
+                  low = "low";
+                  medium = null;
+                  high = "high";
+                  xhigh = "xhigh";
+                  max = null;
+                };
+              };
+              # unsloth / Qwen 4 35B A3B
+              "qwen-4-35B-A3B-lora-vision" = {
+                # Native context length: up to 1,048,576 tokens
+                # Output length: Qwen suggests up to 262,144 tokens for reasoning and 131,072 for the final response on agentic tasks.
+                # contextSize = 1048576;
+                # maxTokens = 262144;
+                # ! TODO: MORE?
+                contextSize = 131072;
+                # maxTokens = ;
+                # TODO: Double check these are being applied
+                reasoning = true; # TODO: Needed?
+                reasoning-format = "deepseek"; # Keep reasoning separate from final response
+                samplingParams = {
+                  temperature = 1.0;
+                  top_p = 0.95;
+                  top_k = 20;
+                  min_p = 0.0;
+                  presence_penalty = 0.0;
+                  repeat_penalty = 1.0; # TODO: Test 1.05?
+                  # repeat_penalty = 1.05;
                 };
 
                 samplingParamsByThinkingLevel = {
