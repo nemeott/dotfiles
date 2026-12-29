@@ -115,11 +115,10 @@ in
       }
     ];
 
-    # scx_loader provides the daemon + scxctl; the watcher picks the scheduler, so don't let scx_loader auto-start one at boot.
-    # Leave default_sched unset (null): the NixOS module filters nulls out of the generated TOML, and the
-    # scx_loader daemon rejects an explicit empty string ("" is not supported) in its config file.
+    # scx_loader provides the daemon + scxctl; the watcher picks the scheduler, so don't let scx_loader auto-start one at boot
     services.scx-loader = {
       enable = true;
+      config.default_mode = "Auto"; # Generate config to prevent error messages
     };
 
     systemd.services.scx-profile-switch = {
