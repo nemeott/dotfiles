@@ -7,6 +7,14 @@
 
   boot.kernelVariant = "stock";
 
+  # sched-ext scheduler per power profile (power-saver / balanced / performance)
+  # TODO: Rebenchmark for on Artemis
+  services.scx-profile-switch.profiles = {
+    power-saver = "scx_cake";
+    balanced = "scx_bpfland -m auto";
+    performance = "none";
+  };
+
   imports = [
     ./hardware-configuration.nix # ! FIX: regenerate on artemis with `nixos-generate-config`
 
@@ -15,6 +23,9 @@
 
     # Kernel
     ../../modules/system/kernel # Stock or slim Clang/ThinLTO kernel (see boot.kernelVariant)
+
+    # Power-profile-based sched-ext scheduler switching (cake / bpfland / none)
+    ../../modules/system/scheduler.nix
 
     # Custom hardware configuration for Zephyrus (keyboard)
     ./hardware/asus-keyboard.nix # Custom keymap for Asus keyboard (with keyd)

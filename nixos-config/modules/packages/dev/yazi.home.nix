@@ -45,13 +45,13 @@
         };
       });
 
-      # ya.mgr_emit() was removed in Yazi 26.x, ya.emit() replaces it
-      dupes = pkgs.yaziPlugins.dupes.overrideAttrs (old: {
-        postPatch = (old.postPatch or "") + ''
-          substituteInPlace main.lua \
-            --replace-fail 'ya.mgr_emit(' 'ya.emit('
-        '';
-      });
+      # ya.mgr_emit() was removed in Yazi 26.x (use fixed repo)
+      dupes = pkgs.fetchFromGitHub {
+        owner = "norcalli";
+        repo = "dupes.yazi";
+        rev = "93147820db01870c25b96b472aa69b26a16db7b1";
+        hash = "sha256-6LjSqDq2HpWVWJkCW32wJM5lPfp6xruOFVDqCpqDBCk=";
+      };
     };
     initLua = ''
       -- Git plugin configuration

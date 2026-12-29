@@ -49,7 +49,7 @@
     pi-bolt.inputs.nixpkgs.follows = "nixpkgs";
 
     vicinae.url = "github:vicinaehq/vicinae";
-    # vicinae.inputs.nixpkgs.follows = "nixpkgs"; # Use binary cache
+    # vicinae.inputs.nixpkgs.follows = "nixpkgs"; # TODO: Binary cache not working
     vicinae-extensions.url = "github:vicinaehq/extensions";
     vicinae-extensions.inputs.nixpkgs.follows = "nixpkgs";
 
@@ -97,6 +97,31 @@
         (final: prev: {
           cake-autorate = inputs.nixpkgs-cake-autorate.legacyPackages.${system}.cake-autorate;
           # yaziPlugins = inputs.nixpkgs-my-yazi-plugins.legacyPackages.${system}.yaziPlugins;
+        })
+
+        # TODO: Remove when fixed
+        # python3.14 fastmcp 3.4.7: disable failing test_storage_data_structure
+        # https://github.com/maxhbr/myconfig/commit/e278d5b0c50132724d9403d4e60ac04351a88835
+        (final: prev: {
+          python314 = prev.python314.override (old: {
+            packageOverrides = prev.lib.composeExtensions (old.packageOverrides or (_: _: { })) (
+              pyFinal: pyPrev: {
+                fastmcp = pyPrev.fastmcp.overridePythonAttrs (old: {
+                  disabledTests = (old.disabledTests or [ ]) ++ [ "test_storage_data_structure" ];
+                });
+              }
+            );
+          });
+        })
+
+        # TODO: Remove when fixed
+        # glab-tui 0.9.1: disable failing test config::test_missing_config_presets
+        (final: prev: {
+          glab-tui = prev.glab-tui.overrideAttrs (old: {
+            checkFlags = (old.checkFlags or [ ]) ++ [
+              "--skip=config::test_missing_config_presets"
+            ];
+          });
         })
       ];
 

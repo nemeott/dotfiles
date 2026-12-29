@@ -9,7 +9,7 @@ let
 
   # Script to get the diff of the current system with a new build
   nrdiff = pkgs.writeShellScriptBin "nrdiff" ''
-    nixos-rebuild build --flake ${flakePath} "$@" && dix last
+    nixos-rebuild build --flake ${flakePath} "$@" && dix diff /run/current-system result
   '';
 
   nrn = pkgs.writeShellScriptBin "nrn" ''

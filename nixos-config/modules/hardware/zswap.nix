@@ -17,7 +17,7 @@
 
       # Useful compression algorithm resource: https://morotti.github.io/lzbench-web/
       # lz4 much faster (especially decode) than lzo with slightly worse compression
-      compressor = "lz4"; # Compression algorithm; lz4 is lightweight and fast (default is zstd; kernel default is lzo)
+      compressor = "zstd"; # Compression algorithm; lz4 is lightweight and fast (default is zstd; kernel default is lzo)
       zpool = "zsmalloc"; # Default
       maxPoolPercent = 40; # Maximum percentage of RAM zswap is allowed to use (25% default)
       acceptThresholdPercent = 80; # Percentage at which zswap starts accepting pages after pool full (default 90%)

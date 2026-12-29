@@ -21,7 +21,7 @@ _:
   zramSwap = {
     enable = true;
 
-    algorithm = "lz4"; # Compression algorithm; lz4 is lightweight and fast (default is zstd)
+    algorithm = "zstd"; # Compression algorithm; lz4 is lightweight and fast (default is zstd)
     memoryPercent = 30;
   };
 }

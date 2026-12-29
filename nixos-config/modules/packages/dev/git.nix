@@ -18,10 +18,8 @@ in
     lazygit = {
       enable = true;
       settings = {
-        git = {
-          log.order = "default"; # Make Lazygit faster on large repos
-        };
-
+        update.method = "never"; # Don't notify for updates
+        
         # # TODO: Fix these (or disable Zed keybinds on focus?)
         # keybinding.commits = {
         #   moveUpCommit = "<c-u>";

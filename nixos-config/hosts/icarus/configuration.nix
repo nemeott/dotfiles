@@ -20,6 +20,13 @@
     };
   };
 
+  # sched-ext scheduler per power profile (power-saver / balanced / performance)
+  services.scx-profile-switch.profiles = {
+    power-saver = "scx_cake";
+    balanced = "scx_bpfland -m auto";
+    performance = "none";
+  };
+
   imports = [
     ./hardware-configuration.nix # Copied from /etc/nixos/hardware-configuration.nix
 
@@ -42,6 +49,9 @@
 
     # Shared laptop profile
     ../../profiles/laptop.nix
+
+    # Power-profile-based sched-ext scheduler switching (cake / bpfland / none)
+    ../../modules/system/scheduler.nix
 
     # Individual
     ../../modules/packages/tools/docker.nix
