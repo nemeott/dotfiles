@@ -23,8 +23,8 @@ let
       curl
       which
       git
-      ripgrep # pi-rg-fd
-      fd # pi-rg-fd
+      ripgrep # pi-reflag
+      fd # pi-reflag
       gnused
       gnugrep
       findutils
@@ -147,8 +147,9 @@ in
         # "npm:@sting8k/pi-vcc" # Algorithmic compaction
         # "npm:pi-voluntary-compaction" # No compaction, just go back with knowledge
         "npm:@foliox/transparent-compact-pi" # Peer-reviewed research on compaction
-        "npm:pi-rg-fd" # Use rg and fd instead of grep and find
+        # "npm:pi-rg-fd" # Use rg and fd instead of grep and find
         # "npm:pi-rust-cli-tools" # Replace grep, find, etc. with rg, fd, etc.
+        "npm:@piotr-oles/pi-reflag" # Rewrite bash grep/find to rg/fd at runtime (no prompt cost)
         "npm:pi-workspace-history" # jj-based workspace history
         "npm:pi-loop-police"
 
