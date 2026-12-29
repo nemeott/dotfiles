@@ -84,7 +84,7 @@ in
             Cache = "yes";
 
             # DNS over HTTPS not yet supported by systemd-resolved
-            # Wait for https://github.com/systemd/systemd/pull/31537 and corresponding support in NixOS
+            # TODO: Wait for: uptrail: https://github.com/systemd/systemd/pull/31537 and corresponding support in NixOS
             # services.resolved.DNSOverHTTPS = "true";
           };
       };

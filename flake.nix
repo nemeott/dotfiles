@@ -15,6 +15,9 @@
 
     home-manager.url = "github:nix-community/home-manager";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
+    
+    uptrail.url = "github:smallv-aaron/uptrail";
+    uptrail.inputs.nixpkgs.follows = "nixpkgs";
 
     nix-index-database.url = "github:nix-community/nix-index-database";
     nix-index-database.inputs.nixpkgs.follows = "nixpkgs";
@@ -99,7 +102,7 @@
           # yaziPlugins = inputs.nixpkgs-my-yazi-plugins.legacyPackages.${system}.yaziPlugins;
         })
 
-        # TODO: Remove when fixed
+        # TODO: Remove when fixed: uptrail: https://github.com/NixOS/nixpkgs/issues/607352
         # python3.14 fastmcp 3.4.7: disable failing test_storage_data_structure
         # https://github.com/maxhbr/myconfig/commit/e278d5b0c50132724d9403d4e60ac04351a88835
         (final: prev: {

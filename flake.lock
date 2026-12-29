@@ -764,6 +764,7 @@
         "nod-nixpkgs": "nod-nixpkgs",
         "pi-bolt": "pi-bolt",
         "umbriel": "umbriel",
+        "uptrail": "uptrail",
         "vicinae": "vicinae",
         "vicinae-extensions": "vicinae-extensions",
         "zen-browser": "zen-browser"
@@ -890,6 +891,26 @@
         "owner": "noctalia-dev",
         "ref": "cachix",
         "repo": "umbriel",
+        "type": "github"
+      }
+    },
+    "uptrail": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798223024,
+        "narHash": "sha256-uunFculaJ1eHpCVGSvv4gIpAl0oWhQx2GEd+4Eqfrog=",
+        "owner": "smallv-aaron",
+        "repo": "uptrail",
+        "rev": "975d9aaf22c8cf9c528c80c7565135c19cb19254",
+        "type": "github"
+      },
+      "original": {
+        "owner": "smallv-aaron",
+        "repo": "uptrail",
         "type": "github"
       }
     },

@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ inputs, pkgs, ... }:
 
 let
   # Wrapper for VSCode with extra tools
@@ -23,7 +23,9 @@ in
   imports = [
     ./git.nix
     ./direnv.nix
+    inputs.uptrail.nixosModules.default
   ];
+  uptrail.flake = inputs.self;
 
   environment.systemPackages = with pkgs; [
     # CLI Tools
