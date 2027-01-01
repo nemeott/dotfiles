@@ -112,17 +112,45 @@ addpath() {
 
 alias colors='for ((i=30;i<=37;i++));do echo -e "\033[0;"$i"m echo -e \"\\\033[0;"$i"m"\";done;echo -e "\033[0;m echo -e \"\\\033[0;m\""'
 
-# Pretty print the type of a command, showing the function or alias definition with bat
+# Pretty print the type of a command.
+# Shows functions, aliases, and text executables with bat.
+# Falls back to `type` for binary executables.
 #
 # ptype <command>
 if _command_exists bat; then
     ptype() {
         local name="$1"
+        local path
+        local description
 
+        if [[ -z "$name" ]]; then
+            builtin printf 'Usage: ptype <command>\n' >&2
+            return 2
+        fi
+
+        # Shell function
         if declare -f "$name" >/dev/null; then
-            declare -f "$name" | bat --language=bash --style=plain
+            declare -f "$name" | bat --language=bash --style=plain --paging=never
+
+        # Alias
         elif alias "$name" >/dev/null 2>&1; then
-            alias "$name" | bat --language=bash --style=plain
+            alias "$name" | bat --language=bash --style=plain --paging=never
+
+        # Executable on PATH
+        elif path="$(type -P "$name" 2>/dev/null)"; then
+            if [[ -f "$path" && -r "$path" ]]; then
+                description="$(file -L --brief "$path" 2>/dev/null)"
+
+                if [[ "$description" == *text* || "$description" == *script* ]]; then
+                    bat --style=plain --paging=never "$path"
+                else
+                    builtin type "$name"
+                fi
+            else
+                builtin type "$name"
+            fi
+
+        # Builtins, keywords, or unknown commands
         else
             builtin type "$name"
         fi

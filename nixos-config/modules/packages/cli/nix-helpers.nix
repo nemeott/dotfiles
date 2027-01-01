@@ -37,7 +37,22 @@ let
   '';
 
   nsnpy = pkgs.writeShellScriptBin "nsnpy" ''
-    nix shell "''${@/#/nixpkgs#python313Packages.}"
+    if [ "$#" -eq 0 ]; then
+      echo "Usage: nsnpy <package> [package ...]" >&2
+      exit 1
+    fi
+
+    packages=""
+    for package in "$@"; do
+      packages="$packages ps.$package"
+    done
+
+    nix shell --impure --expr "
+      let
+        pkgs = import <nixpkgs> {};
+      in
+        pkgs.python313.withPackages (ps: [ $packages ])
+    " --command bash
   '';
 
   nsh = pkgs.writeShellScriptBin "nsh" ''
