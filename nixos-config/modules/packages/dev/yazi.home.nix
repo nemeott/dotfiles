@@ -4,6 +4,8 @@
   programs.yazi = {
     enable = true; # Terminal-based file explorer
     extraPackages = with pkgs; [
+      exiftool # Built-in to Yazi to view EXIF data
+      
       trash-cli # Used by recycle-bin plugin
       ouch
       imagemagick # Used by convert plugin

@@ -116,6 +116,9 @@
             };
           };
         };
+        files = {
+          preferences.autoIndexing = false;
+        };
         "manage-shortcuts" = {
           enabled = false;
         };
@@ -153,7 +156,7 @@
       extensions = with inputs.vicinae-extensions.packages.${pkgs.stdenv.hostPlatform.system}; [
         github
         nix
-        zed-recents
+        # zed-recents # Not working
         # TODO: Add Raycast Obsidian
       ];
     };

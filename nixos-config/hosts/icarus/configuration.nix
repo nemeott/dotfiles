@@ -54,7 +54,7 @@
     ../../modules/system/scheduler.nix
 
     # Individual
-    ../../modules/packages/tools/docker.nix
+    # ../../modules/packages/tools/docker.nix
     # ../../modules/packages/tools/slurm.nix
   ];
 

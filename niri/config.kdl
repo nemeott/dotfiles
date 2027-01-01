@@ -478,6 +478,7 @@ binds {
     Mod+Shift+M hotkey-overlay-title="MuseScore 4" { spawn "mscore"; }
     Mod+K hotkey-overlay-title="Okular" { spawn "okular"; }
     Mod+Shift+V hotkey-overlay-title="VLC" { spawn "vlc"; }
+    Mod+L hotkey-overlay-title="LocalSend" { spawn "localsend_app"; }
     
     // Noctalia settings
     Mod+Shift+N hotkey-overlay-title="Noctalia bar" { spawn "noctalia" "msg" "bar-toggle" "eDP-1"; }
@@ -532,7 +533,7 @@ binds {
     // Lock key on chromebook
     XF86ScreenSaver { spawn "noctalia" "msg" "panel-toggle" "session"; } // Bring up noctalia session menu
     
-    Mod+Alt+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "swaylock"; }
+    Mod+Alt+S hotkey-overlay-title="Lock the Screen: swaylock" { spawn "swaylock"; }
     
     // Toggle screen rotation by stopping/starting iio-niri user systemd service through custom script
     Mod+R hotkey-overlay-title="Toggle iio-niri" { spawn "iio-niri" "msg" "toggle-lock-rotation"; }
@@ -676,8 +677,8 @@ binds {
     Mod+Shift+Equal { set-window-height "+10%"; }
 
     // Move the focused window between the floating and the tiling layout.
-    Mod+L       { toggle-window-floating; }
-    Mod+Shift+L { switch-focus-between-floating-and-tiling; }
+    Mod+Shift+L       { toggle-window-floating; }
+    Mod+Alt+L { switch-focus-between-floating-and-tiling; }
 
     Print { screenshot; }
     Ctrl+Print { screenshot-screen; }

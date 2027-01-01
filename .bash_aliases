@@ -81,14 +81,14 @@ mkcd() {
 }
 
 # ls aliases
-alias l='ls --color --group-directories-first'
-alias l='ls -l --color --group-directories-first --human-readable'
-alias ll='ls -la --color --group-directories-first --human-readable'
-alias la='ls -a --color --group-directories-first'
+alias ls='ls --color --group-directories-first'
+alias lsl='ls -l --color --group-directories-first --human-readable'
+alias lsla='ls -la --color --group-directories-first --human-readable'
+alias lsa='ls -a --color --group-directories-first'
 
-_run_if_exists eza "l alias" alias l='eza -l --icons --group-directories-first'
-_run_if_exists eza "ll alias" alias ll='eza -la --icons --group-directories-first'
-_run_if_exists eza "la alias" alias la='eza -a --icons --group-directories-first'
+_run_if_exists eza "lsl alias" alias lsl='eza -l --icons --group-directories-first'
+_run_if_exists eza "lsla alias" alias lsla='eza -la --icons --group-directories-first'
+_run_if_exists eza "lsa alias" alias lsa='eza -a --icons --group-directories-first'
 
 # Print path on newlines
 alias path='echo "$PATH" | tr ":" "\n"'
