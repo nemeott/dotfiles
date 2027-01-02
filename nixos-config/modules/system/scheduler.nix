@@ -66,6 +66,20 @@ let
       apply_target "$profile" "$target"
     }
 
+    # The unit cannot order itself after power-profiles-daemon (PPD ships
+    # Before=multi-user.target, which cycles with our WantedBy=multi-user.target),
+    # so wait for PPD's D-Bus name to appear instead. Bounded so a broken or
+    # absent PPD cannot hang the watcher.
+    waited=0
+    until powerprofilesctl get >/dev/null 2>&1; do
+      sleep 1
+      waited=$((waited + 1))
+      if [ "$waited" -ge 30 ]; then
+        log "power-profiles-daemon not available after 30s; will apply on next profile change"
+        break
+      fi
+    done
+
     apply_profile
 
     # React to power-profile changes. PPD emits PropertiesChanged on its object when ActiveProfile changes.
@@ -124,13 +138,15 @@ in
     systemd.services.scx-profile-switch = {
       description = "Match the sched-ext scheduler to the power profile";
       wantedBy = [ "multi-user.target" ];
+      # NOTE: deliberately NOT ordered after power-profiles-daemon.service: PPD
+      # ships Before=multi-user.target, and After=PPD + WantedBy=multi-user.target
+      # makes systemd report an ordering cycle and drop this unit's start job at
+      # boot. The script waits for PPD's D-Bus name itself instead.
       after = [
         "scx_loader.service"
-        "power-profiles-daemon.service"
         "dbus.service"
       ];
       requires = [ "scx_loader.service" ];
-      wants = [ "power-profiles-daemon.service" ];
       path = with pkgs; [
         scx-loader # scxctl
         power-profiles-daemon # powerprofilesctl
