@@ -144,21 +144,27 @@ in
 
         # Quality of life
         "npm:pi-double-esc" # Prevent accidental aborts
-        # "npm:@sting8k/pi-vcc" # Algorithmic compaction
-        # "npm:pi-voluntary-compaction" # No compaction, just go back with knowledge
-        "npm:@foliox/transparent-compact-pi" # Peer-reviewed research on compaction
+        "npm:@narumitw/pi-stamp" # Add timestamps to each message
         # "npm:pi-rg-fd" # Use rg and fd instead of grep and find
         # "npm:pi-rust-cli-tools" # Replace grep, find, etc. with rg, fd, etc.
         "npm:@piotr-oles/pi-reflag" # Rewrite bash grep/find to rg/fd at runtime (no prompt cost)
+        # "npm:@sting8k/pi-vcc" # Algorithmic compaction
+        # "npm:pi-voluntary-compaction" # No compaction, just go back with knowledge
+        "npm:@foliox/transparent-compact-pi" # Peer-reviewed research on compaction
         "npm:pi-workspace-history" # jj-based workspace history
-        "npm:pi-loop-police"
+        "npm:pi-loop-police" # Detect looping agents and stop them
+        # TODO: loop-police set REREAD_RATIO=0.5?
 
         # Tools
-        "npm:@juicesharp/rpiv-ask-user-question" # Ask the user questions
-        "npm:pi-web-access" # Search the internet
+        # "npm:@juicesharp/rpiv-ask-user-question" # Ask the user questions
+        "npm:@gagansd/pi-ask" # More token efficient rpiv-ask-user-question
+        # "npm:pi-web-access" # Search the internet
+        "npm:@gagansd/pi-web-search" # More token efficient pi-web-access (tool definition and results)
 
         # Subagents
         "npm:pi-subagents" # Basic sub-agents ! Model stuggles to use them correctly
+        # # ! TODO: Compare
+        # "npm:@gagansd/pi-subagents" # 80% less token overhead than pi-subagents
         # "npm:@tintinweb/pi-subagents" # Claude-Code style subagents
         # "npm:@quintinshaw/pi-dynamic-workflows" # Complex sub-agents for longer tasks
 
@@ -280,8 +286,8 @@ in
                   top_k = 20;
                   min_p = 0.0;
                   presence_penalty = 0.0;
-                  repeat_penalty = 1.0; # TODO: Test 1.05?
-                  # repeat_penalty = 1.05;
+                  # repeat_penalty = 1.0; # TODO: Test 1.05?
+                  repeat_penalty = 1.05;
                 };
 
                 samplingParamsByThinkingLevel = {
@@ -325,8 +331,8 @@ in
                   top_k = 20;
                   min_p = 0.0;
                   presence_penalty = 0.0;
-                  repeat_penalty = 1.0; # TODO: Test 1.05?
-                  # repeat_penalty = 1.05;
+                  # repeat_penalty = 1.0; # TODO: Test 1.05?
+                  repeat_penalty = 1.05;
                 };
 
                 samplingParamsByThinkingLevel = {
